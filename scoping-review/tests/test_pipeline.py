@@ -203,3 +203,22 @@ def test_protocol_document(tmp_path):
     run(proj, "protocol")
     md = (proj / "output" / "protocol_registration.md").read_text()
     assert "## 5. Eligibility criteria" in md and "Records identified to date: 3" in md
+
+
+def test_xlsx_workbook_roundtrip(tmp_path):
+    from openpyxl import load_workbook
+    proj = tmp_path / "p"
+    run(proj, "init")
+    run(proj, "import", str(FX / "wos.ris"), "--source", "WoS")
+    run(proj, "screen", "export", "--stage", "ta", "--reviewer", "R1", "--xlsx")
+    xl = proj / "screening" / "ta_R1.xlsx"
+    wb = load_workbook(xl)
+    assert wb.sheetnames[:3] == ["Instructions", "Progress", "Screening"]
+    ws = wb["Screening"]
+    assert ws["B1"].value == "decision" and ws.data_validations.dataValidation
+    ws["B2"] = "include"
+    ws["B3"] = "exclude"
+    wb.save(xl)
+    run(proj, "screen", "import", str(xl), "--stage", "ta", "--reviewer", "R1")
+    decided = [r for r in Store(proj).records if "R1" in r["screening"]["ta"]]
+    assert len(decided) == 2

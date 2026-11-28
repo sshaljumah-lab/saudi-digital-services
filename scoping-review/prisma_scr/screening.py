@@ -96,8 +96,14 @@ def export_sheet(store: Store, stage: str, reviewer: str, out: Path, terms: list
 
 def import_sheet(store: Store, stage: str, reviewer: str, path: Path, reasons: list[str]) -> tuple[int, list[str]]:
     n, problems = 0, []
-    with path.open(newline="", encoding="utf-8-sig") as fh:
-        for line_no, row in enumerate(csv.DictReader(fh), start=2):
+    if Path(path).suffix.lower() == ".xlsx":
+        from .workbook import read_workbook
+        rows_iter = list(read_workbook(Path(path)))
+    else:
+        with Path(path).open(newline="", encoding="utf-8-sig") as fh:
+            rows_iter = list(enumerate(csv.DictReader(fh), start=2))
+    if True:
+        for line_no, row in rows_iter:
             rec = store.get((row.get("id") or "").strip())
             if rec is None:
                 problems.append(f"line {line_no}: unknown id {row.get('id')!r}")

@@ -123,6 +123,13 @@ def cmd_screen(a):
         name = f"{stage}_pilot_{rv}.csv" if a.sample else f"{stage}_{rv}.csv"
         out = Path(a.out) if a.out else proj / "screening" / name
         n = screening.export_sheet(store, stage, rv, out, terms, p, a.sample, a.seed)
+        if a.xlsx:
+            import csv as _csv
+            from .workbook import export_workbook
+            rows = list(_csv.DictReader(out.open(encoding="utf-8-sig")))
+            xl = out.with_suffix(".xlsx")
+            export_workbook(rows, xl, stage=stage, reviewer=rv, protocol=p)
+            print(f"Excel workbook: {xl}")
         print(f"Wrote {n} records to {out}\nFill the 'decision' column with include / exclude / maybe"
               + (" / not_retrieved, and 'reason' for exclusions" if stage == "ft" else "") + ".")
         if stage == "ft" and reasons:
@@ -277,6 +284,7 @@ def build_parser():
     s.add_argument("--out", help="output CSV path for export")
     s.add_argument("--sample", type=int, default=0, help="export a random pilot sample of N records")
     s.add_argument("--seed", type=int, default=2026, help="random seed for --sample (same seed = same records)")
+    s.add_argument("--xlsx", action="store_true", help="also write an Excel workbook with drop-down decisions")
     s.set_defaults(func=cmd_screen)
 
     s = sub.add_parser("chart", help="data charting: export form | import completed form")
