@@ -44,6 +44,7 @@ eligibility:
     - "Mentions alienation only in passing (not a recurring analytical concern of the source)"
     - "Concerns other works by the authors only (e.g. Absalom, Absalom!, Four Quartets, Mules and Men)"
     - "Book reviews, encyclopedia entries, study guides, editorials, conference abstracts"
+    - "Undergraduate theses (BA/BS, honours, skripsi); use exclusion reason 3 (amendment 2, 2026-11-29)"
     - "Pedagogical notes without an interpretive argument"
     - "Concerns George Eliot or another 'Eliot' (search noise)"
 
@@ -55,6 +56,12 @@ amendments:
     reason: "Calibration pilot (pilot row 46, Pitzer 2006, an MA thesis) showed the criterion 'dissertation' did not say whether master's theses were eligible"
     timing: "Made after the 50-record calibration pilot, before main title/abstract screening and before registration"
     effect: "ProQuest Dissertations & Theses search widened to include master's theses"
+  - id: 2
+    date: "2026-11-29"
+    change: "Undergraduate theses (BA/BS, honours, skripsi) excluded as an ineligible publication type (exclusion reason 3)"
+    reason: "Calibration pilot (pilot row 48, Rismayanti 2024, an undergraduate skripsi) showed the thesis criterion was still open after amendment 1"
+    timing: "Made after the 50-record calibration pilot, before main title/abstract screening and before registration"
+    effect: "No change to searches (ProQuest search limited to doctoral and master's theses); exclusion reasons list unchanged"
 
 exclusion_reasons:
   - "Focal text not substantially discussed"
