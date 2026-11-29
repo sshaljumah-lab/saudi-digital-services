@@ -75,7 +75,7 @@ AND PUBYEAR > 1989 AND LANGUAGE(english) AND SUBJAREA(ARTS)
 ```
 ti,ab(alienat* OR estrang* OR isolat* OR displac* OR exile*) AND
 ti,ab,su("Waste Land" OR "Sound and the Fury" OR "Their Eyes Were Watching God" OR Faulkner OR Hurston OR "T. S. Eliot")
-Date: 1990-2026; Manuscript type: Doctoral dissertations
+Date: 1990-2026; Manuscript type: Doctoral dissertations; Master's theses (amendment 1, 2026-11-29)
 ```
 
 ## 7. OpenAlex (run by the program: `prisma-scr search`)

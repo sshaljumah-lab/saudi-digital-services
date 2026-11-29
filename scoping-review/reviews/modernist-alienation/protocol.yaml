@@ -9,7 +9,7 @@ funding: "[describe funding, or 'none']"
 
 # Population - Concept - Context (JBI framework)
 pcc:
-  population: "Scholarly literary criticism (peer-reviewed articles, scholarly books and chapters, doctoral dissertations)"
+  population: "Scholarly literary criticism (peer-reviewed articles, scholarly books and chapters, doctoral dissertations, master's theses)"
   concept: "Alienation and cognate concepts (estrangement, isolation, displacement, exclusion, marginalization, deracination) analysed as a theme, a formal principle, or a reader effect"
   context: "Readings of T. S. Eliot's The Waste Land (1922), William Faulkner's The Sound and the Fury (1929), and Zora Neale Hurston's Their Eyes Were Watching God (1937), alone or in comparison with each other or with other modernist texts"
 
@@ -39,12 +39,22 @@ eligibility:
     - "Scholarly criticism that substantially discusses at least one of the three focal texts"
     - "Explicitly analyses alienation or a cognate concept (estrangement, isolation, displacement, exclusion, marginalization) in that text"
     - "Published 1990-2026 in English"
+    - "Theses: doctoral dissertations and master's (MA/MPhil) theses are eligible (amendment 1, 2026-11-29)"
   exclusion:
     - "Mentions alienation only in passing (not a recurring analytical concern of the source)"
     - "Concerns other works by the authors only (e.g. Absalom, Absalom!, Four Quartets, Mules and Men)"
     - "Book reviews, encyclopedia entries, study guides, editorials, conference abstracts"
     - "Pedagogical notes without an interpretive argument"
     - "Concerns George Eliot or another 'Eliot' (search noise)"
+
+# Protocol amendments (report each in the Methods and in the registration)
+amendments:
+  - id: 1
+    date: "2026-11-29"
+    change: "Master's (MA/MPhil) theses added to the eligible publication types; previously only doctoral dissertations were named"
+    reason: "Calibration pilot (pilot row 46, Pitzer 2006, an MA thesis) showed the criterion 'dissertation' did not say whether master's theses were eligible"
+    timing: "Made after the 50-record calibration pilot, before main title/abstract screening and before registration"
+    effect: "ProQuest Dissertations & Theses search widened to include master's theses"
 
 exclusion_reasons:
   - "Focal text not substantially discussed"
