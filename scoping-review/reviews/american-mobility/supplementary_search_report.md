@@ -202,3 +202,5 @@ Changes from section 4:
 The charted data are in `charting/charted_sources.csv` (codes in `charting/coding.py`, references in `charting/refs.py`). The revised manuscript, Figure 1 and Supplementary Tables S2 and S3 are in `revision/` and are produced by `revision/revise_manuscript.py` and `revision/build_supplements.py`.
 
 **Still to confirm on the full texts:** the second-round eligibility decisions were made from abstracts and publication metadata. Page ranges are incomplete for nine entries: Bäder, Dudley, Gerard, Gillan, Kim 2006, Leypoldt, Navarro, St. Jean and Von Rosk.
+
+The revised manuscript marks new content in red: new or changed words in revised paragraphs and table cells (compared word by word with the original), Table 4, the new rows of Table 3, the 55 new references, and the asterisks added to 14 existing references. Deleted text is not shown.

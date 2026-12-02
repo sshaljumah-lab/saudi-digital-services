@@ -31,25 +31,59 @@ def base_rpr(p):
             return rpr
     return None
 
-def set_par(p, markup, rpr=None):
-    rpr = rpr if rpr is not None else base_rpr(p)
-    for r in list(p.runs):
-        r._r.getparent().remove(r._r)
-    for h in p._p.findall(qn('w:hyperlink')):
-        p._p.remove(h)
+import difflib
+from docx.shared import RGBColor
+RED = RGBColor(0xC0, 0x00, 0x00)
+
+def _segments(markup):
+    """markup -> list of (text, bold, italic)."""
+    out = []
     for part in TOK.split(markup):
         if not part:
             continue
         bold = part.startswith('**') and part.endswith('**')
         ital = (not bold) and part.startswith('_') and part.endswith('_') and len(part) > 1
-        text = part[2:-2] if bold else part[1:-1] if ital else part
-        run = p.add_run(text)
+        out.append((part[2:-2] if bold else part[1:-1] if ital else part, bold, ital))
+    return out
+
+def set_par(p, markup, rpr=None, red='diff'):
+    """Replace a paragraph's text. red='diff' colours words that are new relative to the
+    paragraph's previous text; red='all' colours everything; red=None colours nothing."""
+    old = p.text
+    rpr = rpr if rpr is not None else base_rpr(p)
+    for r in list(p.runs):
+        r._r.getparent().remove(r._r)
+    for h in p._p.findall(qn('w:hyperlink')):
+        p._p.remove(h)
+    # character-level format flags
+    chars = []
+    for text, b, i in _segments(markup):
+        chars += [(ch, b, i) for ch in text]
+    plain = ''.join(c for c, _, _ in chars)
+    redflag = [red == 'all'] * len(plain)
+    if red == 'diff':
+        tok = lambda t: [(m.start(), m.end(), m.group()) for m in re.finditer(r'\S+', t)]
+        nt, ot = tok(plain), tok(old)
+        sm = difflib.SequenceMatcher(None, [x[2] for x in ot], [x[2] for x in nt], autojunk=False)
+        for op, a1, a2, b1, b2 in sm.get_opcodes():
+            if op in ('insert', 'replace') and b2 > b1:
+                st, en = nt[b1][0], nt[b2 - 1][1]
+                for k in range(st, en):
+                    redflag[k] = True
+    # group into runs
+    k = 0
+    while k < len(chars):
+        b, i, rd = chars[k][1], chars[k][2], redflag[k]
+        j = k
+        while j < len(chars) and (chars[j][1], chars[j][2], redflag[j]) == (b, i, rd):
+            j += 1
+        run = p.add_run(plain[k:j])
         if rpr is not None:
             run._r.insert(0, copy.deepcopy(rpr))
-        if bold:
-            run.bold = True
-        if ital:
-            run.italic = True
+        if b: run.bold = True
+        if i: run.italic = True
+        if rd: run.font.color.rgb = RED
+        k = j
     return p
 
 def replace_in_par(p, old, new):
@@ -59,11 +93,16 @@ def replace_in_par(p, old, new):
             return True
     raise ValueError(f'not found in a single run: {old[:50]}')
 
-def set_cell(cell, markup, bold=False):
+def set_cell(cell, markup, bold=False, red='diff'):
     paras = cell.paragraphs
+    old = cell.text
     for extra in paras[1:]:
         extra._p.getparent().remove(extra._p)
-    set_par(paras[0], f'**{markup}**' if bold and markup else markup)
+    paras[0].runs and None
+    # put the whole old cell text in the first paragraph so the diff sees it
+    if len(old) and paras[0].runs:
+        paras[0].runs[0].text = old; [r._r.getparent().remove(r._r) for r in paras[0].runs[1:]]
+    set_par(paras[0], f'**{markup}**' if bold and markup else markup, red=red)
 
 def it(s):
     """Italicise the four primary titles and a few others in plain text."""
@@ -182,8 +221,8 @@ for a, b in new_rows:
     tr = copy.deepcopy(limits_tr)
     limits_tr.addprevious(tr)
     row = docx.table._Row(tr, t3)
-    set_cell(row.cells[0], a)
-    set_cell(row.cells[1], it(b))
+    set_cell(row.cells[0], a, red='all')
+    set_cell(row.cells[1], it(b), red='all')
 set_cell(t3.rows[-1].cells[1], "Publication date 1978–2026 in both rounds. English language: applied at the search stage in the first round and at screening in the second. No other filters were applied.")
 
 # Table 4: rebuild as characteristics by round (drop last column)
@@ -222,7 +261,7 @@ for tr, r_ in zip(trs, rows4):
     for j in range(4):
         row.cells[j].width = widths[j]
         indent = '' if (r_[4] in ('H', 'S') or j) else '    '
-        set_cell(row.cells[j], indent + r_[j] if r_[j] else '', bold=(r_[4] == 'H' or (r_[4] == 'S' and j == 0)))
+        set_cell(row.cells[j], indent + r_[j] if r_[j] else '', bold=(r_[4] == 'H' or (r_[4] == 'S' and j == 0)), red='all')
 
 # Table 5: evidence map
 t5 = tables[4]
@@ -270,7 +309,8 @@ for el in ref_paras:
     p = docx.text.paragraph.Paragraph(el, d)
     for a in already:
         if p.text.startswith(a):
-            p.runs[0].text = '*' + p.runs[0].text
+            star = copy.deepcopy(p.runs[0]._r); p.runs[0]._r.addprevious(star)
+            sr = docx.text.run.Run(star, p); sr.text = '*'; sr.italic = False; sr.font.color.rgb = RED
             existing_keys.add(a)
 assert existing_keys == already, already - existing_keys
 skip = {'Daniele2015', 'Drizou2018', 'Entel2014', 'Gurman2017', 'Johnson2017', 'Kudish2021', 'Lewis2017', 'Maney2018', 'McNeilly2023', 'Moon1987', 'Nader2018', 'Schmidt2024', 'Stoehr2015', 'Windon2019'}
@@ -282,7 +322,7 @@ anchor = ref_paras[-1]
 for txt in new_refs:
     el = copy.deepcopy(tpl)
     anchor.addnext(el); anchor = el
-    set_par(docx.text.paragraph.Paragraph(el, d), txt)
+    set_par(docx.text.paragraph.Paragraph(el, d), txt, red='all')
 # sort all reference paragraphs
 def sk(el):
     t = docx.text.paragraph.Paragraph(el, d).text.lstrip('*').strip()
