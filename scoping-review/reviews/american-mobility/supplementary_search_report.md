@@ -29,7 +29,7 @@ Which added source retrieved each mapped study:
 
 | Study | Retrieved by |
 |---|---|
-| Brennan 1987 | OpenAlex |
+| Brennan 1987 | NOT RETRIEVED (the OpenAlex hit was Cassell's 1986 review of the same book) |
 | Clarke 2016 | OpenAlex; SciSpace |
 | Daly-Galeano 2018 | SciSpace |
 | Dimock 1985 | SciSpace |
@@ -47,7 +47,7 @@ Which added source retrieved each mapped study:
 | Wöll 2017 | OpenAlex |
 | Wonham 2021 | OpenAlex |
 
-The added sources retrieve 16 of the 17 mapped studies. Merish (1996, *NOVEL*) was not retrieved by either source, although its DOI resolves, so its inclusion rests on the original search alone.
+The added sources retrieve 15 of the 17 mapped studies. Brennan (1987) and Merish (1996) were not retrieved by either source, although their DOIs resolve, so their inclusion rests on the original search alone.
 
 ## 3. Flow of the supplementary search (PRISMA-ScR item 14)
 
@@ -177,3 +177,28 @@ The `time` tag marks studies whose titles or abstracts say they analyse narrativ
 - `data/records.json`, `data/search_log.json`, `data/duplicates.csv`: pipeline store, search log and duplicate pairs
 - `screening/ta_R1.csv`: blank screening sheet for the reviewer
 - `screening/ta_R1_prescreen_suggestions.csv`: suggested decision and reason for every record
+
+
+## 7. Update: second round merged into the review (option 1)
+
+After full-text-stage assessment, the second round adds **67 sources**, so the review now includes **84** (17 from the first round and 67 from the second).
+
+| Second-round stage | n |
+|---|---|
+| Records identified | 1,514 |
+| Duplicates removed | 183 |
+| Records of studies already included in the first round, removed | 16 |
+| Records screened | 1,315 |
+| Excluded on title and abstract (includes the Kaplan 1988 monograph) | 1,227 |
+| Full texts assessed | 88 |
+| Excluded at full text (see Supplementary Table S3) | 21 |
+| Included | 67 |
+
+Changes from section 4:
+- **Excluded at full text:** Strand 2008, Huber 2023 and Humburg 2020 (chapters of single-author monographs); the 2026 *World Literature Studies* article (in Chinese); An 2026 (in Korean); and three master's or undergraduate theses.
+- **Added:** Cassell 1986, a review of Howard's book, included on the same grounds as Brennan 1987, plus 23 records from the check group.
+- **Charting:** narrative time is coded "yes" only where a source analyses the arrangement of time. On that rule, 6 of the 84 sources treat it: Shaheen, Stoehr, Drizou, Windon, Fusco and Bald.
+
+The charted data are in `charting/charted_sources.csv` (codes in `charting/coding.py`, references in `charting/refs.py`). The revised manuscript, Figure 1 and Supplementary Tables S2 and S3 are in `revision/` and are produced by `revision/revise_manuscript.py` and `revision/build_supplements.py`.
+
+**Still to confirm on the full texts:** the second-round eligibility decisions were made from abstracts and publication metadata. Page ranges are incomplete for nine entries: Bäder, Dudley, Gerard, Gillan, Kim 2006, Leypoldt, Navarro, St. Jean and Von Rosk.
