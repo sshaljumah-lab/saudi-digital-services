@@ -204,3 +204,4 @@ The charted data are in `charting/charted_sources.csv` (codes in `charting/codin
 **Still to confirm on the full texts:** the second-round eligibility decisions were made from abstracts and publication metadata. Page ranges are incomplete for nine entries: Bäder, Dudley, Gerard, Gillan, Kim 2006, Leypoldt, Navarro, St. Jean and Von Rosk.
 
 The revised manuscript marks new content in red: new or changed words in revised paragraphs and table cells (compared word by word with the original), Table 4, the new rows of Table 3, the 55 new references, and the asterisks added to 14 existing references. Deleted text is not shown.
+A tracked-changes version against the original manuscript is in `revision/Manuscript_Anonymized_HSSC_tracked_changes.docx`. It is built with `python revision/revise_manuscript.py ORIGINAL.docx ENRICHED.json OUT.docx track`. Accepting all changes gives the revised text, and rejecting all gives the original.

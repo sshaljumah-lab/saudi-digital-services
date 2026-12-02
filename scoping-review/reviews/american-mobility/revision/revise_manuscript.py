@@ -9,6 +9,7 @@ from docx.shared import Inches, Pt
 from docx.oxml.ns import qn
 
 SRC, ENR, OUT = sys.argv[1:4]
+TRACK = len(sys.argv) > 4 and sys.argv[4] == 'track'
 sys.argv = ['refs', ENR.rsplit('/', 1)[0]]
 exec(open('charting/coding.py').read())
 exec(open('charting/refs.py').read())
@@ -46,15 +47,90 @@ def _segments(markup):
         out.append((part[2:-2] if bold else part[1:-1] if ital else part, bold, ital))
     return out
 
+from docx.oxml import OxmlElement
+_rev = [1000]
+AUTHOR, DATE = 'Author', '2026-12-02T00:00:00Z'
+def _mark(tag):
+    el = OxmlElement(tag); _rev[0] += 1
+    el.set(qn('w:id'), str(_rev[0])); el.set(qn('w:author'), AUTHOR); el.set(qn('w:date'), DATE)
+    return el
+def _run(p, text, rpr, b, i):
+    run = p.add_run(text)
+    if rpr is not None:
+        run._r.insert(0, copy.deepcopy(rpr))
+    if b: run.bold = True
+    if i: run.italic = True
+    return run
+def _wrap(p, run, kind):
+    w = _mark('w:' + kind)
+    run._r.addprevious(w); w.append(run._r)
+    if kind == 'del':
+        for t in run._r.findall(qn('w:t')):
+            t.tag = qn('w:delText')
+def mark_row(tr, kind):
+    trPr = tr.find(qn('w:trPr'))
+    if trPr is None:
+        trPr = OxmlElement('w:trPr'); tr.insert(0, trPr)
+    trPr.append(_mark('w:' + kind))
+def mark_par(p, kind):
+    pPr = p._p.get_or_add_pPr()
+    rPr = pPr.find(qn('w:rPr'))
+    if rPr is None:
+        rPr = OxmlElement('w:rPr'); pPr.append(rPr)
+    rPr.insert(0, _mark('w:' + kind))
+def delete_runs_tracked(container_el, p_parent):
+    for r in container_el.iter(qn('w:r')):
+        if r.getparent().tag in (qn('w:del'),):
+            continue
+        for t in r.findall(qn('w:t')):
+            t.tag = qn('w:delText')
+        w = _mark('w:del'); r.addprevious(w); w.append(r)
+
+def _track_par(p, markup, rpr, red, old_fmt):
+    new = []
+    for text, b, i in _segments(markup):
+        new += [(ch, b, i) for ch in text]
+    def toks(chars):
+        txt = ''.join(c for c, _, _ in chars)
+        out = [(m.start(), m.end()) for m in re.finditer(r'\S+\s*', txt)]
+        if txt and (not out or out[0][0] > 0):
+            out.insert(0, (0, out[0][0] if out else len(txt)))
+        return txt, out
+    def emit(chars, kind):
+        k = 0
+        while k < len(chars):
+            b, i = chars[k][1], chars[k][2]; j = k
+            while j < len(chars) and (chars[j][1], chars[j][2]) == (b, i):
+                j += 1
+            run = _run(p, ''.join(c for c, _, _ in chars[k:j]), rpr, b, i)
+            if kind: _wrap(p, run, kind)
+            k = j
+    if red == 'all':
+        emit(new, 'ins'); return
+    otxt, ot = toks(old_fmt); ntxt, nt = toks(new)
+    sm = difflib.SequenceMatcher(None, [otxt[a:b].strip() for a, b in ot], [ntxt[a:b].strip() for a, b in nt], autojunk=False)
+    for op, a1, a2, b1, b2 in sm.get_opcodes():
+        oc = old_fmt[ot[a1][0]:ot[a2 - 1][1]] if a2 > a1 else []
+        nc = new[nt[b1][0]:nt[b2 - 1][1]] if b2 > b1 else []
+        if op == 'equal':
+            emit(nc, None)
+        else:
+            if oc: emit(oc, 'del')
+            if nc: emit(nc, 'ins')
+
 def set_par(p, markup, rpr=None, red='diff'):
     """Replace a paragraph's text. red='diff' colours words that are new relative to the
     paragraph's previous text; red='all' colours everything; red=None colours nothing."""
     old = p.text
+    old_fmt = [(ch, bool(r.bold), bool(r.italic)) for r in p.runs for ch in r.text]
     rpr = rpr if rpr is not None else base_rpr(p)
     for r in list(p.runs):
         r._r.getparent().remove(r._r)
     for h in p._p.findall(qn('w:hyperlink')):
         p._p.remove(h)
+    if TRACK and red is not None:
+        _track_par(p, markup, rpr, red, old_fmt)
+        return p
     # character-level format flags
     chars = []
     for text, b, i in _segments(markup):
@@ -221,6 +297,7 @@ for a, b in new_rows:
     tr = copy.deepcopy(limits_tr)
     limits_tr.addprevious(tr)
     row = docx.table._Row(tr, t3)
+    if TRACK: mark_row(tr, 'ins')
     set_cell(row.cells[0], a, red='all')
     set_cell(row.cells[1], it(b), red='all')
 set_cell(t3.rows[-1].cells[1], "Publication date 1978–2026 in both rounds. English language: applied at the search stage in the first round and at screening in the second. No other filters were applied.")
@@ -228,6 +305,17 @@ set_cell(t3.rows[-1].cells[1], "Publication date 1978–2026 in both rounds. Eng
 # Table 4: rebuild as characteristics by round (drop last column)
 t4 = tables[3]
 tbl = t4._tbl
+if TRACK:
+    old_tbl = copy.deepcopy(tbl)
+    for tr in old_tbl.findall(qn('w:tr')):
+        mark_row(tr, 'del')
+    delete_runs_tracked(old_tbl, None)
+    tbl.addprevious(old_tbl)
+    sep = copy.deepcopy(blocks[77]); tbl.addprevious(sep)   # spacer paragraph between the two tables
+    for ch in list(sep):
+        if ch.tag != qn('w:pPr'): sep.remove(ch)
+    sp = docx.text.paragraph.Paragraph(sep, d)
+    mark_par(sp, 'ins')
 grid = tbl.tblGrid
 gcs = grid.findall(qn('w:gridCol'))
 grid.remove(gcs[-1])
@@ -257,6 +345,7 @@ widths = [Inches(3.0), Inches(1.15), Inches(1.15), Inches(1.0)]
 for gc, w in zip(grid.findall(qn('w:gridCol')), widths):
     gc.set(qn('w:w'), str(int(w.twips if hasattr(w, 'twips') else w / 635)))
 for tr, r_ in zip(trs, rows4):
+    if TRACK: mark_row(tr, 'ins')
     row = docx.table._Row(tr, t4)
     for j in range(4):
         row.cells[j].width = widths[j]
@@ -269,7 +358,11 @@ rows5 = []
 order = [RD, HM, HS, SC, CMP, NAT, REA]
 need = 1 + len(order) + 1
 while len(t5.rows) < need:
-    t5.rows[-2]._tr.addnext(copy.deepcopy(t5.rows[-2]._tr))
+    newtr = copy.deepcopy(t5.rows[4]._tr)
+    t5.rows[4]._tr.addnext(newtr)
+    for t in newtr.iter(qn('w:t')):
+        t.text = ''
+    if TRACK: mark_row(newtr, 'ins')
 models = [MA, PR, GL, DC, RF]
 tot = Counter()
 for i, g in enumerate(order, start=1):
@@ -310,7 +403,9 @@ for el in ref_paras:
     for a in already:
         if p.text.startswith(a):
             star = copy.deepcopy(p.runs[0]._r); p.runs[0]._r.addprevious(star)
-            sr = docx.text.run.Run(star, p); sr.text = '*'; sr.italic = False; sr.font.color.rgb = RED
+            sr = docx.text.run.Run(star, p); sr.text = '*'; sr.italic = False
+            if TRACK: _wrap(p, sr, 'ins')
+            else: sr.font.color.rgb = RED
             existing_keys.add(a)
 assert existing_keys == already, already - existing_keys
 skip = {'Daniele2015', 'Drizou2018', 'Entel2014', 'Gurman2017', 'Johnson2017', 'Kudish2021', 'Lewis2017', 'Maney2018', 'McNeilly2023', 'Moon1987', 'Nader2018', 'Schmidt2024', 'Stoehr2015', 'Windon2019'}
@@ -323,9 +418,10 @@ for txt in new_refs:
     el = copy.deepcopy(tpl)
     anchor.addnext(el); anchor = el
     set_par(docx.text.paragraph.Paragraph(el, d), txt, red='all')
+    if TRACK: mark_par(docx.text.paragraph.Paragraph(el, d), 'ins')
 # sort all reference paragraphs
 def sk(el):
-    t = docx.text.paragraph.Paragraph(el, d).text.lstrip('*').strip()
+    t = ''.join(x.text or '' for x in el.iter(qn('w:t'))).lstrip('*').strip()
     t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().lower()
     m = re.match(r'(.+?)\((\d{4})([ab]?)\)', t)
     return (re.sub(r'[^a-z ]', '', m.group(1)).strip(), m.group(2), m.group(3)) if m else (t, '', '')
