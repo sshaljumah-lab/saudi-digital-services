@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "elsevier": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["tools/elsevier-mcp/server.cjs"],
+      "env": {
+        "ELSEVIER_API_KEY": "${ELSEVIER_API_KEY:-injected-by-proxy}",
+        "ELSEVIER_INST_TOKEN": "${ELSEVIER_INST_TOKEN:-}",
+        "ELSEVIER_ENABLE_ALL_TOOLS": "${ELSEVIER_ENABLE_ALL_TOOLS:-false}"
+      }
+    }
+  }
+}
