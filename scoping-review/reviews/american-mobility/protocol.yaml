@@ -1,0 +1,79 @@
+# PRISMA-ScR protocol: supplementary (expanded-source) search for the manuscript
+# "Social mobility in American realism and naturalism: a PRISMA-ScR scoping review".
+# The original review searched MLA IB, JSTOR, Project MUSE and ProQuest D&T (Sept 2026;
+# 312 -> 204 -> 67 -> 17). This project re-runs the question in additional sources
+# (OpenAlex, SciSpace) to check the 17 mapped studies and find eligible studies that the
+# original queries missed. Eligibility follows the manuscript's Table 2 unchanged.
+
+title: "Social mobility, determinism and narrative time in Ragged Dick, Hospital Sketches, The House of Mirth and Sister Carrie: supplementary-source update of a PRISMA-ScR scoping review"
+authors: ["[Author]"]
+registration: "Not registered (as in the original review)"
+funding: "none"
+
+pcc:
+  population: "Scholarly sources (peer-reviewed articles, book reviews in peer-reviewed journals, scholarly chapters, dissertations) on Ragged Dick (1868), Hospital Sketches (1863), Sister Carrie (1900) or The House of Mirth (1905), or genre-level accounts of American realism and naturalism applicable to them"
+  concept: "Social mobility (ascent, stasis, decline) and its relation to determinism, class, gender and consumption; narrative form and temporality as means of representing mobility"
+  context: "American realist and naturalist fiction, 1860s-1900s; English-language scholarship 1978-2026"
+
+objectives:
+  - "Check that the 17 mapped studies are indexed in the added sources with matching metadata"
+  - "Identify eligible studies missed by the original four-database search"
+  - "Re-estimate the evidence map by text and mobility model with the added studies"
+
+eligibility:
+  years: [1978, 2026]
+  languages: ["en"]
+  publication_types: ["journal-article", "book-chapter", "dissertation", "review"]
+  inclusion:
+    - "Peer-reviewed article, book review in a peer-reviewed journal, scholarly chapter, or dissertation"
+    - "Analyses at least one of the four primary texts, or gives a genre-level account of American realism or naturalism applicable to them"
+    - "Addresses social mobility, class, gender dynamics or determinism (including economic-historical work on the Alger myth)"
+    - "English, 1978-2026"
+  exclusion:
+    - "Primary focus on non-American literature"
+    - "No sustained analytical engagement with the four texts or the genres"
+    - "No attention to mobility, class, gender or determinism"
+    - "Monograph, non-scholarly or non-peer-reviewed material (student papers, blogs, study guides)"
+
+exclusion_reasons:
+  - "Focal text or genre not substantially discussed"
+  - "Mobility, class, gender or determinism not addressed"
+  - "Ineligible publication type"
+  - "Outside date range or not in English"
+  - "Primarily non-American literature"
+
+search:
+  date_of_search: '2026-12-02'
+  databases:
+    openalex:
+      enabled: true
+      query: '("Ragged Dick" OR "Horatio Alger" OR "Hospital Sketches" OR "House of Mirth" OR "Sister Carrie" OR "American naturalism" OR "American literary naturalism" OR "American realism" OR "American literary realism") AND (mobility OR class OR status OR success OR ambition OR determinism OR consumption OR gender OR labor OR labour OR time OR temporality OR serial OR market)'
+      field: title_and_abstract
+      max_results: 3000
+    crossref:
+      enabled: false
+      query: ''
+      max_results: 0
+    pubmed:
+      enabled: false
+      query: ''
+      max_results: 0
+  other_sources:
+    - "SciSpace semantic search (12 natural-language queries, top 50 each, 1978-2026), imported as a database"
+    - "Records cited in the manuscript outside the mapped evidence (Limitations: supplementary scan of Semantic Scholar/OpenAlex, Nov 2026)"
+
+screening:
+  reviewers: ["R1"]
+  required_any_terms: ["ragged dick", "alger", "hospital sketches", "alcott", "house of mirth", "wharton", "lily bart", "sister carrie", "dreiser", "naturalism", "naturalist", "realism", "realist"]
+  flag_types: ["editorial", "erratum", "letter", "paratext", "peer-review", "retraction"]
+  priority_terms: ["mobility", "class", "status", "determinism", "time", "temporality", "success", "consumption", "gender"]
+
+charting:
+  fields:
+    - {name: primary_text, type: category, options: [ragged-dick, hospital-sketches, house-of-mirth, sister-carrie, naturalism-genre, realism-genre, multiple]}
+    - {name: framework, type: text}
+    - {name: mobility_model, type: category, options: [meritocratic-ascent, performative-refinement, gendered-labour, determinist-constraint, realist-framework, multiple]}
+    - {name: treats_narrative_time, type: category, options: ["yes", "no"]}
+    - {name: principal_themes, type: text}
+
+critical_appraisal: false
