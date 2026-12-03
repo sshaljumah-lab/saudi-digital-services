@@ -32,7 +32,7 @@ S = [
 ("Gowen2022","supp","rise in the paper business",AL,"article",[MA],"N","print culture; race","Shows how Alger's newsboy fiction racialises poverty and doubts the chance to rise."),
 # ---------------- Alcott
 ("Cappello1994","supp","looking about me",HS,"article",[GL],"N","Foucauldian; carnival","Examines censored viewing and carnival in the hospital, and the nurse's position within medical looking relations."),
-("Laffrado2004","supp","how could you leave me alone",HS,"article",[GL],"N","feminist; autobiography","Analyses gender and self-representation in the nurse-narrator's account."),
+("Laffrado2002","supp","how could you leave me alone",HS,"article",[GL],"N","feminist; autobiography","Analyses gender and self-representation in the nurse-narrator's account."),
 ("Entel2014","supp","writing “en masse”|writing \"en masse\"",HS,"article",[GL],"N","periodical studies","Traces the sketches' serial publication in the Commonwealth and the career it opened for Alcott."),
 ("Daniele2015","supp","domestic wounds",HS,"article",[GL],"N","feminist; historicist","Shows war nurses cast as mothers of the nation who made a contingent home for the wounded."),
 ("Choperena2018","supp","an innovative approach to gender and nursing",HS,"article",[GL],"N","nursing history","Reads the sketches as evidence of nursing's professionalisation as an extension of middle-class women's domestic role."),
@@ -73,7 +73,7 @@ S = [
 ("Leypoldt2014","supp","what carrie wants",SC,"article",[MA],"N","comparative (Balzac)","Reads the novel as a Balzacian upward-mobility novel driven by romantic longing."),
 ("Stoehr2015","supp","time-tables, visual culture",SC,"article",[DC],"Y","visual culture; technology","Shows how railway time-tables and visual culture compress time and reconfigure subjectivity."),
 ("Omrani2016","supp","class oppression, commodification",SC,"article",[DC],"N","Marxist","Reads class distinction and oppressive ideology in a capitalist, consumerist society."),
-("Palmer2016","supp","forgetting the uncomfortable",SC,"article",[GL],"N","labour history","Recovers the shadows of retail labour behind scenes of consumption."),
+("Palmer2017","supp","forgetting the uncomfortable",SC,"article",[GL],"N","labour history","Recovers the shadows of retail labour behind scenes of consumption."),
 ("Gurman2017","supp","onward, onward",SC,"article",[DC],"N","technology; economic","Argues the novel is governed by a mechanical, railroad-driven determinism."),
 ("Reichardt2017","supp","counting success and measuring value",SC,"article",[DC],"N","economic; abstraction","Analyses money, numbers, and abstraction as the measures of success."),
 ("Maney2018","supp","a bit of ashes in their hands",SC,"article",[DC],"N","affect","Shows that success in the novel yields dysphoria rather than pleasure."),

@@ -10,6 +10,7 @@ from docx.oxml.ns import qn
 
 SRC, ENR, OUT = sys.argv[1:4]
 TRACK = len(sys.argv) > 4 and sys.argv[4] == 'track'
+CLEAN = len(sys.argv) > 4 and sys.argv[4] == 'clean'
 sys.argv = ['refs', ENR.rsplit('/', 1)[0]]
 exec(open('charting/coding.py').read())
 exec(open('charting/refs.py').read())
@@ -49,7 +50,7 @@ def _segments(markup):
 
 from docx.oxml import OxmlElement
 _rev = [1000]
-AUTHOR, DATE = 'Author', '2026-12-02T00:00:00Z'
+AUTHOR, DATE = 'Author', '2026-12-03T00:00:00Z'
 def _mark(tag):
     el = OxmlElement(tag); _rev[0] += 1
     el.set(qn('w:id'), str(_rev[0])); el.set(qn('w:author'), AUTHOR); el.set(qn('w:date'), DATE)
@@ -158,7 +159,7 @@ def set_par(p, markup, rpr=None, red='diff'):
             run._r.insert(0, copy.deepcopy(rpr))
         if b: run.bold = True
         if i: run.italic = True
-        if rd: run.font.color.rgb = RED
+        if rd and not CLEAN: run.font.color.rgb = RED
         k = j
     return p
 
@@ -234,7 +235,7 @@ T[87] = it("**Meritocratic ascent (n = 12).** Ten of the twelve sources concern 
 
 T[88] = it("**Performative refinement (n = 24).** Twenty of the 24 sources concern The House of Mirth. Clarke (2016) distinguishes economic class from social status and shows how status governs Lily Bart’s prospects. Dimock (1985) and Dutoit (1999) read her circulation through exchange, Shinbrot (2012) treats speculation as both a route to advancement and a source of ruin, and Mullen (2009) reads her self-management as a gendered response to the flows of capital. Gillan (2002) and Blanco Hidalga (2019) treat the self that Lily performs as produced by contract and by capitalist reification. Kassanoff (2000) and Harrison-Kahan (2004) show that race and whiteness underwrite the class position she performs, and Chaleila (2019) traces the absorption of the old elite by the nouveaux riches. Several studies follow performance into consumption and the body: food and drugs in Gerard (1998) and Navarro (2017), addictive habits in Goldsmith (2011), and the spectacle of domestic space in Von Rosk (2001). Blair (2004) shows that the novel’s first readers wanted a happy ending for an upwardly mobile heroine, Kudish (2021) reads Lily as faltering at the moment of attainment, and Petrie (2021) frames the novel through survival and thriving. Jones (2003), Pizer (1995b), and Connell (1997), coded also to other models, complete the Wharton group. Outside Wharton, Eby (1993) and Graham (2021) read Carrie’s self-construction as pecuniary emulation, Johnson (2017) asks what roles the leisure industry offers both heroines, and Kim (2018) reads Dick’s progress as a quest for respectability. In this strand, mobility depends on the successful performance of elite codes, and failure of performance is punished by exclusion.")
 
-T[89] = it("**Gendered labour (n = 15).** Nine sources concern Alcott, four concern Wharton, and one each concerns Dreiser and the realist genre. The Alcott studies treat nursing and caregiving as the ground of the narrator’s authority. Slatus (2022) links nursing labour to moral authority, Shim (2014) reads the narrator’s androgyny as supporting that authority, and Daly-Galeano (2018) treats women’s medical authority as unruly and resistant to prescribed gender roles. Cappello (1994) and Laffrado (2004) examine how the narrator represents herself within the hospital’s constraints on looking and speaking, Smith (2018) reads the hospital as a site of queer family-making, and Daniele (2015) shows nurses cast as mothers of the nation. Choperena and Fairman (2018) read the sketches as evidence of nursing’s professionalisation, and Entel (2014) shows how their serial publication opened Alcott’s career as a writer. On Wharton, Jones (2003) ties poverty to women’s limited economic options, Connell (1997) sets Lily’s descent beside the working girls’ clubs of New York, Dorson (2014) reads the novel through emotional labour, and Schmidt (2024) reframes Lily’s decline as a depletion of energy produced by gendered labour. Palmer (2016) recovers the retail labour behind the scenes of consumption in Sister Carrie, and Campbell (2019) shows gender shaping realism as a genre. These studies suggest that women’s labour yields moral or symbolic standing more readily than economic advancement.")
+T[89] = it("**Gendered labour (n = 15).** Nine sources concern Alcott, four concern Wharton, and one each concerns Dreiser and the realist genre. The Alcott studies treat nursing and caregiving as the ground of the narrator’s authority. Slatus (2022) links nursing labour to moral authority, Shim (2014) reads the narrator’s androgyny as supporting that authority, and Daly-Galeano (2018) treats women’s medical authority as unruly and resistant to prescribed gender roles. Cappello (1994) and Laffrado (2002) examine how the narrator represents herself within the hospital’s constraints on looking and speaking, Smith (2018) reads the hospital as a site of queer family-making, and Daniele (2015) shows nurses cast as mothers of the nation. Choperena and Fairman (2018) read the sketches as evidence of nursing’s professionalisation, and Entel (2014) shows how their serial publication opened Alcott’s career as a writer. On Wharton, Jones (2003) ties poverty to women’s limited economic options, Connell (1997) sets Lily’s descent beside the working girls’ clubs of New York, Dorson (2014) reads the novel through emotional labour, and Schmidt (2024) reframes Lily’s decline as a depletion of energy produced by gendered labour. Palmer (2017) recovers the retail labour behind the scenes of consumption in Sister Carrie, and Campbell (2019) shows gender shaping realism as a genre. These studies suggest that women’s labour yields moral or symbolic standing more readily than economic advancement.")
 
 T[90] = it("**Determinist constraint (n = 35).** This group draws on two main bodies of work. The first is the genre-level scholarship on naturalism (n = 9). Brennan (1987) and Cassell (1986), reviewing Howard (1985), discuss her account linking naturalist narrative form to the historical conditions of industrial capitalism. Egnal (2018) and Long (2006) reassess the boundaries and the gendering of the genre, Merish (1996) and Papke (2011) connect naturalism to commodity culture, and Roberts (2011) examines determinism and moral responsibility. Dudley (2002) reads sport as a figure for naturalism’s struggle for survival, and Fusco (2008) reads naturalist narrative beside silent film. The second is the scholarship on Sister Carrie (n = 18). Some studies test the determinist reading: Bäder (1985) argues that Carrie learns from her environment, St. Jean (2001) traces the novel’s sources for chance, free will, and necessity, and Soybnazarov (2026) treats her consumer appetite as morally ambiguous. Others relocate the constraint: in class and the home (Jurca, 2004; Omrani and Royan, 2016), in gendered desire (Yoon, 2007), in the railroad and its technologies (Gurman, 2017; Kornhiser, 2010; Stoehr, 2015), in money and abstraction (Reichardt, 2017), in energy and entropy (McNeilly, 2023), and in age (Windon, 2019). Maney (2018) shows that success in the novel yields dysphoria rather than pleasure, Drizou (2018) reads its two plotlines as progress and decline, and Zhang and Zhang (2009) compare it with An American Tragedy as an account of helplessness before social forces. Eby (1993), Graham (2021), and Potgieter (2012), coded also to other models, read Carrie’s rise against the forces that shape it. Six studies bring determinist readings to The House of Mirth, through exchange (Dimock, 1985), genre (Pizer, 1995b), evolutionary thought (Kim, 2006; Saltz, 2011; Joslin, 2011), and energy (Schmidt, 2024). The two comparative studies (Johnson, 2017; Tajibaeva, 2012) read both heroines through consumer culture and leisure.")
 
@@ -246,7 +247,7 @@ T[99] = it("This reading is consistent with the mapped scholarship. Shaheen (200
 
 T[103] = "The mapped scholarship converges on the novel’s market logic. Dimock (1985) reads Lily’s circulation through exchange, Shinbrot (2012) treats speculation as both route and ruin, and Pizer (1995b) reads the plot as naturalist. Clarke (2016), separating class from status, cautions that such readings overestimate economic forces. Studies of consumption and the body, from Gerard (1998) to Navarro (2017), follow the same decline as a slow wasting. Recursive stalling gives a temporal account of what these studies describe as exchange, risk, and depletion: the same opportunities return, and each return costs Lily more."
 
-T[107] = "Slatus (2022) and Shim (2014), on nursing authority and androgyny, Daly-Galeano (2018), on unruly medical authority, and Cappello (1994), Laffrado (2004), and Smith (2018), on the narrator’s self-representation and the hospital household, supply the gendered-labour frame within which this intensity operates. The temporal analysis adds that the rhythm of crisis and pause is itself the means by which symbolic capital is accumulated."
+T[107] = "Slatus (2022) and Shim (2014), on nursing authority and androgyny, Daly-Galeano (2018), on unruly medical authority, and Cappello (1994), Laffrado (2002), and Smith (2018), on the narrator’s self-representation and the hospital household, supply the gendered-labour frame within which this intensity operates. The temporal analysis adds that the rhythm of crisis and pause is itself the means by which symbolic capital is accumulated."
 
 T[111] = it("Merish’s (1996) account of commodity display and Soybnazarov’s (2026) reading of Carrie’s consumer appetite as morally ambiguous both fit these abrupt shifts of setting. Among the mapped studies, Drizou (2018) offers the closest temporal reading of the novel. Drizou argues that Dreiser presents the turn of the century as a moment wavering between an uncertain future and an inherited past. Carrie’s anticipation of what is to come and Hurstwood’s retreat into what has been embody that wavering. Centrifugal drift complements this reading by locating the novel’s temporality in the arrangement of its scenes rather than in its characters’ orientations towards time. Other mapped studies find the same dislocation in the novel’s technologies and timescales. Stoehr (2015) shows how the railroad compresses time and space in Carrie’s first journey. Gurman (2017) reads the novel’s determinism as mechanical and technological, and Windon (2019) shows how Dreiser binds fortune to the body’s rise and decline in Hurstwood’s “slope of the years.” Maney (2018) adds that success in the novel yields little pleasure. That is the experiential counterpart of centrifugal drift: Carrie arrives without the sense of having progressed.")
 
@@ -262,6 +263,7 @@ T[179] = "**Figure 1.** Flow of sources of evidence through the scoping review. 
 
 T[181] = "All data generated or analysed during this study are included in this published article and its supplementary information files. The sources analysed are published works listed in the References, and the search strategies are reported in Table 3. The charted data for each source are given in Supplementary Table S2, and the records excluded at full text are listed with reasons in Supplementary Table S3."
 
+exec(open('revision/editor_revisions.py').read())
 for i, txt in T.items():
     set_par(P(i), txt)
 
@@ -405,7 +407,7 @@ for el in ref_paras:
             star = copy.deepcopy(p.runs[0]._r); p.runs[0]._r.addprevious(star)
             sr = docx.text.run.Run(star, p); sr.text = '*'; sr.italic = False
             if TRACK: _wrap(p, sr, 'ins')
-            else: sr.font.color.rgb = RED
+            elif not CLEAN: sr.font.color.rgb = RED
             existing_keys.add(a)
 assert existing_keys == already, already - existing_keys
 skip = {'Daniele2015', 'Drizou2018', 'Entel2014', 'Gurman2017', 'Johnson2017', 'Kudish2021', 'Lewis2017', 'Maney2018', 'McNeilly2023', 'Moon1987', 'Nader2018', 'Schmidt2024', 'Stoehr2015', 'Windon2019'}
@@ -434,5 +436,7 @@ prev = head
 for el in sorted(all_refs, key=sk):
     prev.addnext(el); prev = el
 
+cp = d.core_properties
+cp.author = ''; cp.last_modified_by = ''; cp.comments = ''; cp.title = ''; cp.subject = ''; cp.keywords = ''
 d.save(OUT)
 print('saved', OUT, 'refs', len(all_refs))
