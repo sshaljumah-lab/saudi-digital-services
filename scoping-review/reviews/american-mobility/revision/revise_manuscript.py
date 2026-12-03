@@ -264,6 +264,7 @@ T[179] = "**Figure 1.** Flow of sources of evidence through the scoping review. 
 T[181] = "All data generated or analysed during this study are included in this published article and its supplementary information files. The sources analysed are published works listed in the References, and the search strategies are reported in Table 3. The charted data for each source are given in Supplementary Table S2, and the records excluded at full text are listed with reasons in Supplementary Table S3."
 
 exec(open('revision/editor_revisions.py').read())
+exec(open('revision/framing_revisions.py').read())
 for i, txt in T.items():
     set_par(P(i), txt)
 
@@ -283,7 +284,7 @@ set_cell(r[2], "Non-scholarly and non-peer-reviewed material; monographs and cha
 
 # Table 3 (search): relabel first-round rows, add second-round rows
 t3 = tables[2]
-lab = {'Genre and concept': 'First round: genre and concept', 'Text and concept': 'First round: text and concept', 'Method and form': 'First round: method and form'}
+lab = {'Genre and concept': 'Primary databases: genre and concept', 'Text and concept': 'Primary databases: text and concept', 'Method and form': 'Primary databases: method and form'}
 for row in t3.rows:
     k = row.cells[0].text.strip()
     if k in lab:
@@ -291,9 +292,9 @@ for row in t3.rows:
 set_cell(t3.rows[0].cells[1], t3.rows[0].cells[1].text.replace('Search pairings (quoted phrases joined by AND)', 'Search strings'), bold=True) if 'Search pairings' in t3.rows[0].cells[1].text else None
 limits_tr = t3.rows[-1]._tr
 new_rows = [
-    ('Second round: OpenAlex (titles and abstracts)', '(“Ragged Dick” OR “Horatio Alger” OR “Hospital Sketches” OR “House of Mirth” OR “Sister Carrie” OR “American naturalism” OR “American literary naturalism” OR “American realism” OR “American literary realism”) AND (mobility OR class OR status OR success OR ambition OR determinism OR consumption OR gender OR labor OR labour OR time OR temporality OR serial OR market)'),
-    ('Second round: SciSpace (semantic ranking)', 'Twelve natural-language questions on each primary text, each genre, success and the Alger myth, money and marriage in The House of Mirth, serial publication of Alcott’s sketches, a comparison of the two novels, and narrative time in Sister Carrie and The House of Mirth (for example, “How do critics analyse narrative time, temporality, delay, or repetition in Sister Carrie or The House of Mirth?”); 50 highest-ranked results of each'),
-    ('Second round: citation searching', 'Studies cited as context in the close readings and the Discussion, including those found in a preliminary scan of Semantic Scholar and OpenAlex (November 2026)'),
+    ('Expansion strategy: OpenAlex (titles and abstracts)', '(“Ragged Dick” OR “Horatio Alger” OR “Hospital Sketches” OR “House of Mirth” OR “Sister Carrie” OR “American naturalism” OR “American literary naturalism” OR “American realism” OR “American literary realism”) AND (mobility OR class OR status OR success OR ambition OR determinism OR consumption OR gender OR labor OR labour OR time OR temporality OR serial OR market)'),
+    ('Expansion strategy: SciSpace (semantic ranking)', 'Twelve natural-language questions on each primary text, each genre, success and the Alger myth, money and marriage in The House of Mirth, serial publication of Alcott’s sketches, a comparison of the two novels, and narrative time in Sister Carrie and The House of Mirth (for example, “How do critics analyse narrative time, temporality, delay, or repetition in Sister Carrie or The House of Mirth?”); 50 highest-ranked results of each'),
+    ('Expansion strategy: citation searching', 'Studies cited as context in the close readings and the Discussion, including those found in a preliminary scan of Semantic Scholar and OpenAlex (November 2026)'),
 ]
 for a, b in new_rows:
     tr = copy.deepcopy(limits_tr)
@@ -302,7 +303,7 @@ for a, b in new_rows:
     if TRACK: mark_row(tr, 'ins')
     set_cell(row.cells[0], a, red='all')
     set_cell(row.cells[1], it(b), red='all')
-set_cell(t3.rows[-1].cells[1], "Publication date 1978–2026 in both rounds. English language: applied at the search stage in the first round and at screening in the second. No other filters were applied.")
+set_cell(t3.rows[-1].cells[1], "Publication date 1978–2026 in both stages. English language: applied when searching in the primary database search and at screening in the expansion search. No other filters were applied.")
 
 # Table 4: rebuild as characteristics by round (drop last column)
 t4 = tables[3]
@@ -324,7 +325,7 @@ grid.remove(gcs[-1])
 for tr in tbl.findall(qn('w:tr')):
     tcs = tr.findall(qn('w:tc'))
     tr.remove(tcs[-1])
-rows4 = [('Characteristic', 'First round (n = 17)', 'Second round (n = 67)', 'Total (n = 84)', 'H')]
+rows4 = [('Characteristic', 'Primary databases (n = 17)', 'Expansion strategies (n = 67)', 'Total (n = 84)', 'H')]
 def trio(o, s): return (str(o), str(s), str(o + s))
 rows4.append(('Publication type', '', '', '', 'S'))
 for lab_, key in [('Peer-reviewed journal article', 'article'), ('Chapter in edited volume', 'chapter'), ('Doctoral dissertation', 'dissertation'), ('Book review in peer-reviewed journal', 'review')]:

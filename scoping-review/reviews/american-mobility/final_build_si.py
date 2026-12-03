@@ -58,34 +58,34 @@ start = len(list(body.iterchildren()))
 para('Supplementary Information', bold=True, size=14)
 para('Social mobility in American realism and naturalism: a PRISMA-ScR scoping review of narrative mobility, determinism, and fragmented temporal structures', italic=True)
 para('Contents', bold=True)
-for line in ['Supplementary Note 1. Full search strategies for all sources (first and second search rounds)',
+for line in ['Supplementary Note 1. Full search strategies for all sources (primary database search and supplementary expansion search)',
              'Supplementary Table S1. PRISMA-ScR checklist',
              'Supplementary Table S2. Charted data for the sources included in the scoping review (n = 84)',
-             'Supplementary Table S3. Records excluded at full-text assessment in the second search round, with reasons',
+             'Supplementary Table S3. Records excluded at full-text assessment in the expansion search, with reasons',
              'Supplementary Table S4. Data-charting form and codebook',
-             'Supplementary Data 1 (separate Excel file). Search log, bibliographic records and screening decisions for both rounds, charting form, charted data, and data underlying Tables 4 and 5']:
+             'Supplementary Data 1 (separate Excel file). Search log, bibliographic records and screening decisions for both search stages, charting form, charted data, and data underlying Tables 4 and 5']:
     para('• ' + line)
 para('Supplementary Note 1. Full search strategies for all sources', bold=True, size=12)
-para('The review was conducted in two search rounds with the same eligibility criteria (Table 2 of the article). Records from each round were de-duplicated and screened by a single reviewer. The record-level search log and screening decisions are given in Supplementary Data 1.')
-para('First round (September 2026)', bold=True)
+para('The search had two stages with the same eligibility criteria (Table 2 of the article). Four disciplinary databases formed the primary search and the foundation of the review. Three secondary expansion strategies were then used to reach scholarship that disciplinary databases index less fully: OpenAlex for open-access journals, institutional repositories and journals outside literary studies; SciSpace semantic search for studies described in vocabulary that keyword queries miss; and citation searching to follow the citation network of the review. Records from each stage were de-duplicated and screened by a single reviewer. The record-level search log and screening decisions are given in Supplementary Data 1.')
+para('Primary database search (September 2026)', bold=True)
 p = para('Sources: MLA International Bibliography, JSTOR, Project MUSE, and ProQuest Dissertations and Theses. Each source was searched across its full available coverage within the date limits. The same seven pairings were entered in each source as quoted phrases joined by AND, adapted to the syntax of each platform. Limits applied at the search stage: publication date 1978–2026; English language. Publication type and subject matter were applied at screening. ')
 rows1 = [['Genre and concept', '“American realism” AND “social mobility”'], ['Genre and concept', '“American naturalism” AND “determinism”'],
          ['Text and concept', '“House of Mirth” AND “mobility”'], ['Text and concept', '“Sister Carrie” AND “consumption”'],
          ['Text and concept', '“Hospital Sketches” AND “gender”'], ['Text and concept', '“Ragged Dick” AND “class”'], ['Method and form', '“fragmented temporality” AND “narrative”']]
-table(['Query type', 'Search string (entered in each first-round source)'], rows1, [1.8, 4.6])
+table(['Query type', 'Search string (entered in each primary database)'], rows1, [1.8, 4.6])
 para('')
 table(['Source', 'Platform or interface', 'Date searched', 'Fields searched', 'Records retrieved'],
       [[db, '[[to be completed]]', '[[September 2026 (exact date to be completed)]]', '[[to be completed]]', '[[to be completed]]'] for db in ['MLA International Bibliography', 'JSTOR', 'Project MUSE', 'ProQuest Dissertations and Theses']] +
-      [['Total, first round', '', 'September 2026', '', '312']], [1.9, 1.4, 1.3, 1.2, 0.8])
+      [['Total, primary database search', '', 'September 2026', '', '312']], [1.9, 1.4, 1.3, 1.2, 0.8])
 para('')
-para('Second round (2 December 2026)', bold=True)
+para('Supplementary expansion search: secondary strategies (2 December 2026)', bold=True)
 para('OpenAlex (api.openalex.org/works). Field: titles and abstracts (filter title_and_abstract.search). Limit: publication_year 1978–2026. Language applied at screening. Records retrieved: 1,063.')
 para('(“Ragged Dick” OR “Horatio Alger” OR “Hospital Sketches” OR “House of Mirth” OR “Sister Carrie” OR “American naturalism” OR “American literary naturalism” OR “American realism” OR “American literary realism”) AND (mobility OR class OR status OR success OR ambition OR determinism OR consumption OR gender OR labor OR labour OR time OR temporality OR serial OR market)', italic=False, size=9.5)
 para('SciSpace (scispace.com), semantic search. SciSpace ranks records by semantic relevance rather than Boolean matching. Each of the following twelve questions was entered with the filters year:1978-2026 and limit:50, and the 50 highest-ranked results were exported (600 results; 436 unique records). Language applied at screening.')
 table(['#', 'Question entered', 'Results'], [[i, ital(q), n] for i, (q, n) in enumerate(Q, 1)], [0.3, 5.4, 0.7])
 para('')
-para('Citation searching. Fifteen studies cited as context in the manuscript, including those found in a preliminary scan of Semantic Scholar and OpenAlex in November 2026, were entered as records from other sources (listed in Supplementary Data 1, sheet Round2_records).')
-para('De-duplication. Records were matched on DOI and then on normalised title similarity with publication years within one year. In the second round, 183 duplicates and 16 records of studies already included in the first round were removed before screening.')
+para('Citation searching. Fifteen studies cited as context in the manuscript, including those found in a preliminary scan of Semantic Scholar and OpenAlex in November 2026, were entered as records from other sources (listed in Supplementary Data 1, sheet Expansion_records).')
+para('De-duplication. Records were matched on DOI and then on normalised title similarity with publication years within one year. In the expansion search, 183 duplicates and 16 records of studies already included from the primary search were removed before screening.')
 new_front = list(body.iterchildren())[start:]
 new_front = [el for el in new_front if el.tag != qn('w:sectPr')]
 first = orig_blocks[0]
@@ -97,10 +97,10 @@ pb = d.add_paragraph(); pb.add_run().add_break(docx.enum.text.WD_BREAK.PAGE); fi
 # ------------------------------------------------ S1: update the author's checklist table
 t1 = d.tables[[i for i, t in enumerate(d.tables) if t.rows[0].cells[0].text.startswith('Section and topic')][0]]
 upd = {
- '5': 'Methods: Protocol and Registration (no protocol registered; two search rounds explained)',
- '7': 'Methods: Information Sources; Supplementary Note 1',
+ '5': 'Methods: Protocol and Registration (no protocol registered; primary database search and supplementary expansion search explained)',
+ '7': 'Methods: Information Sources (four disciplinary databases as the primary search; OpenAlex, SciSpace, and citation searching as secondary expansion strategies); Supplementary Note 1',
  '8': 'Methods: Search; Table 3; Supplementary Note 1 (full strategies for all sources); Supplementary Data 1 (Search_log)',
- '9': 'Methods: Selection of Sources of Evidence; Supplementary Data 1 (Round1_records, Round2_records)',
+ '9': 'Methods: Selection of Sources of Evidence; Supplementary Data 1 (Primary_search_records, Expansion_records)',
  '10': 'Methods: Data Charting Process; Supplementary Table S4',
  '11': 'Methods: Data Items; Supplementary Table S4',
  '14': 'Results: Selection of Sources of Evidence; Figure 1; Supplementary Table S3; Supplementary Data 1',
@@ -111,7 +111,7 @@ upd = {
  '22': 'Acknowledgements (end of the manuscript; funding details withheld for double-anonymised review and given in the cover letter). Funding of included sources not charted (Methods: Data Items)',
 }
 pages = {'1': '1', '2': '1', '3': '1–4', '4': '3–4', '5': '5', '6': '5–6', '7': '7', '8': '7–8', '9': '9', '10': '9', '11': '9–10', '12': '10', '13': '11',
-         '14': '11', '15': '11–12', '16': '12', '17': '12', '18': '13–17', '19': '20', '20': '11, 22–23', '21': '23', '22': '32'}
+         '14': '11–12', '15': '12–13', '16': '12', '17': '12', '18': '14–18', '19': '21', '20': '11, 22–23', '21': '23–24', '22': '32'}
 # add a page column
 tbl = t1._tbl
 gc = tbl.tblGrid.findall(qn('w:gridCol'))
@@ -156,7 +156,7 @@ pb = d.add_paragraph(); pb.add_run().add_break(docx.enum.text.WD_BREAK.PAGE)
 para('Supplementary Table S4. Data-charting form and codebook', bold=True)
 form = [
  ['Source', 'Author(s), year of publication, publication venue', 'Copied from the source'],
- ['Search round', 'Round in which the source was retrieved', 'First or second'],
+ ['Search stage', 'Stage in which the source was retrieved', 'Primary database search or expansion search'],
  ['Publication type', 'Journal article; chapter in an edited volume; doctoral dissertation; book review in a peer-reviewed journal', 'Monographs, chapters of single-author monographs, and master’s or undergraduate theses are ineligible'],
  ['Text and focus', 'Primary text(s) discussed, or the genre-level subject', 'A source discussing several texts within a genre-level argument is coded to the genre'],
  ['Theoretical framework', 'Critical or theoretical approach the author employs', 'Free text (e.g. economic-historical, feminist, genre-theoretical)'],
@@ -181,11 +181,11 @@ if sec.page_width < sec.page_height: sec.page_width, sec.page_height = sec.page_
 para('Supplementary Table S2. Charted data for the sources included in the scoping review (n = 84)', bold=True)
 rows = []
 for i, s in enumerate(S, 1):
-    rows.append([i, charted[s[0]]['short_citation'], 'First' if s[1] == 'orig' else 'Second', ital(s[3]), s[7], ital(s[8]), '; '.join(s[5]), 'Yes' if s[6] == 'Y' else 'No'])
-table(['#', 'Source and venue', 'Round', 'Primary text or focus', 'Theoretical framework', 'Principal themes (charted)', 'Mobility model', 'Treats narrative time'], rows, [0.3, 1.8, 0.55, 1.25, 1.2, 2.9, 1.1, 0.6], size=8.5)
+    rows.append([i, charted[s[0]]['short_citation'], 'Primary' if s[1] == 'orig' else 'Expansion', ital(s[3]), s[7], ital(s[8]), '; '.join(s[5]), 'Yes' if s[6] == 'Y' else 'No'])
+table(['#', 'Source and venue', 'Search stage', 'Primary text or focus', 'Theoretical framework', 'Principal themes (charted)', 'Mobility model', 'Treats narrative time'], rows, [0.3, 1.8, 0.55, 1.25, 1.2, 2.9, 1.1, 0.6], size=8.5)
 para('Note. Principal themes are recorded in the reviewer’s own words. A source is coded to a second category where its argument spans two. Full citations are given in the reference list of the article (included sources are marked with an asterisk).', size=9)
 pb = d.add_paragraph(); pb.add_run().add_break(docx.enum.text.WD_BREAK.PAGE)
-para('Supplementary Table S3. Records excluded at full-text assessment in the second search round, with reasons (21 records)', bold=True)
+para('Supplementary Table S3. Records excluded at full-text assessment in the expansion search, with reasons (21 records)', bold=True)
 X3 = [('Strand (2008)', 'Vocal (im)propriety and the management of sociopolitical mobility in The Wide, Wide World and Ragged Dick', 'Chapter of a single-author monograph', 'Ineligible publication type'),
 ('Huber (2023)', '“A great blaze of electric light”: illuminating sleeplessness in Edith Wharton’s The House of Mirth', 'Chapter of a single-author monograph (Sleep fictions)', 'Ineligible publication type'),
 ('Humburg (2020)', 'Naturalist narratives of poverty', 'Chapter of a single-author monograph (Television and precarity)', 'Ineligible publication type'),
@@ -208,6 +208,6 @@ X3 = [('Strand (2008)', 'Vocal (im)propriety and the management of sociopolitica
 ('An (2026)', 'The promise of a “happy home”: cruel optimism in Edith Wharton’s The House of Mirth', 'Article in Korean', 'Not in English'),
 ('Nackenoff (2010)', 'Keeping New England’s factories off limits: Horatio Alger’s erasure of the industrial landscape', 'Place and type of publication could not be verified', 'Publication type not verifiable')]
 table(['Record', 'Title', 'Detail', 'Reason'], [[a, ital(b), ital(c), r] for a, b, c, r in X3], [1.3, 3.8, 2.6, 2.0])
-para('Note. Reason categories match Fig. 1: ineligible publication type, 9; other works, media, or non-American focus, 5; reprint of an included study or duplicate record, 4; not in English, 2; publication type not verifiable, 1. First-round full-text exclusions (n = 50) are recorded in Supplementary Data 1.', size=9)
+para('Note. Reason categories match Fig. 1: ineligible publication type, 9; other works, media, or non-American focus, 5; reprint of an included study or duplicate record, 4; not in English, 2; publication type not verifiable, 1. Full-text exclusions in the primary search (n = 50) are recorded in Supplementary Data 1.', size=9)
 cp = d.core_properties; cp.author = ''; cp.last_modified_by = ''; cp.title = 'Supplementary Information'
 d.save('final/Supplementary_Information_HSSC.docx'); print('saved SI')

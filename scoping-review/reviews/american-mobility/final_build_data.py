@@ -62,7 +62,7 @@ for r in recs:
         rows.append(row); continue
     x = sg[r['id']]
     if x['tier'] == 'mapped' and 'labor of words' not in low(r['title']) and not (r['year'] == '1988' and 'social construction' in low(r['title'])):
-        row['dedup'] = 'Removed: study already included in the first round'
+        row['dedup'] = 'Removed: study already included from the primary search'
         rows.append(row); continue
     row['dedup'] = 'Unique'
     if x['suggested_decision'] == 'exclude' or (r['year'] == '1988' and 'social construction' in low(r['title'])):
@@ -112,16 +112,16 @@ readme = [
  'Social mobility in American realism and naturalism: a PRISMA-ScR scoping review of narrative mobility, determinism, and fragmented temporal structures',
  '',
  'Sheets',
- 'Search_log: every search in both rounds, with source, platform, date, fields, query, limits and number of records.',
- 'Round1_records: first-round records (MLA International Bibliography, JSTOR, Project MUSE, ProQuest Dissertations and Theses) with screening decisions.',
- 'Round2_records: all 1,514 second-round records (OpenAlex, SciSpace, citation searching) with de-duplication status, title-and-abstract decision and reason, full-text decision and reason, and the included source each record corresponds to.',
+ 'Search_log: every search in both stages (primary database search; supplementary expansion search), with source, platform, date, fields, query, limits and number of records.',
+ 'Primary_search_records: records from the primary database search (MLA International Bibliography, JSTOR, Project MUSE, ProQuest Dissertations and Theses) with screening decisions.',
+ 'Expansion_records: all 1,514 records from the supplementary expansion search (secondary strategies: OpenAlex, SciSpace, citation searching) with de-duplication status, title-and-abstract decision and reason, full-text decision and reason, and the included source each record corresponds to.',
  'Charting_form: the data-charting form and codebook (also Supplementary Table S4).',
  'Charted_data: charted data for the 84 included sources (also Supplementary Table S2).',
  'Table4_data and Table5_data: counts underlying Tables 4 and 5 of the article.',
  '',
  'Notes',
  'Abstracts are not reproduced because they are copyrighted by their publishers. Records are identified by bibliographic details and, where available, DOI or URL.',
- 'Record IDs in Round2_records are internal identifiers; “Duplicate of” gives the ID of the record retained.',
+ 'Record IDs in Expansion_records are internal identifiers; “Duplicate of” gives the ID of the record retained.',
  'All screening decisions were made by a single reviewer, as reported in the article.',
 ]
 for line in readme: ws.append([line])
@@ -132,30 +132,30 @@ oa_q = '("Ragged Dick" OR "Horatio Alger" OR "Hospital Sketches" OR "House of Mi
 r1_pairs = ['"American realism" AND "social mobility"', '"American naturalism" AND "determinism"', '"House of Mirth" AND "mobility"', '"Sister Carrie" AND "consumption"', '"Hospital Sketches" AND "gender"', '"Ragged Dick" AND "class"', '"fragmented temporality" AND "narrative"']
 log = []
 for db in ['MLA International Bibliography', 'JSTOR', 'Project MUSE', 'ProQuest Dissertations and Theses']:
-    log.append(['First', db, 'TO BE COMPLETED: platform', 'September 2026 (TO BE COMPLETED: exact date)', 'TO BE COMPLETED: fields searched', ' ; '.join(r1_pairs), 'Publication date 1978–2026; English', 'TO BE COMPLETED'])
-log.append(['First', 'All four databases', '', 'September 2026', '', '', '', 312])
-log.append(['Second', 'OpenAlex', 'OpenAlex API (api.openalex.org/works)', '2026-12-02', 'Titles and abstracts (filter title_and_abstract.search)', oa_q, 'publication_year 1978–2026; language applied at screening', 1063])
+    log.append(['Primary database search', db, 'TO BE COMPLETED: platform', 'September 2026 (TO BE COMPLETED: exact date)', 'TO BE COMPLETED: fields searched', ' ; '.join(r1_pairs), 'Publication date 1978–2026; English', 'TO BE COMPLETED'])
+log.append(['Primary database search', 'All four databases', '', 'September 2026', '', '', '', 312])
+log.append(['Expansion search (secondary strategy)', 'OpenAlex', 'OpenAlex API (api.openalex.org/works)', '2026-12-02', 'Titles and abstracts (filter title_and_abstract.search)', oa_q, 'publication_year 1978–2026; language applied at screening', 1063])
 for q, n in Q:
-    log.append(['Second', 'SciSpace', 'SciSpace semantic search (scispace.com)', '2026-12-02', 'Full record (semantic relevance ranking)', q + ' year:1978-2026 limit:50', 'Publication year 1978–2026; 50 highest-ranked results; language applied at screening', n])
-log.append(['Second', 'SciSpace (unique records across the 12 questions)', '', '2026-12-02', '', '', '', 436])
-log.append(['Second', 'Citation searching', 'Studies cited as context in the manuscript, including those from a preliminary scan of Semantic Scholar and OpenAlex (November 2026)', '2026-12-02', '', '', '', 15])
-ws = sheet('Search_log', ['Round', 'Source', 'Platform', 'Date', 'Fields', 'Query or question', 'Limits', 'Records'], log, [8, 30, 40, 22, 30, 90, 40, 10])
+    log.append(['Expansion search (secondary strategy)', 'SciSpace', 'SciSpace semantic search (scispace.com)', '2026-12-02', 'Full record (semantic relevance ranking)', q + ' year:1978-2026 limit:50', 'Publication year 1978–2026; 50 highest-ranked results; language applied at screening', n])
+log.append(['Expansion search (secondary strategy)', 'SciSpace (unique records across the 12 questions)', '', '2026-12-02', '', '', '', 436])
+log.append(['Expansion search (secondary strategy)', 'Citation searching', 'Studies cited as context in the manuscript, including those from a preliminary scan of Semantic Scholar and OpenAlex (November 2026)', '2026-12-02', '', '', '', 15])
+ws = sheet('Search_log', ['Search stage', 'Source', 'Platform', 'Date', 'Fields', 'Query or question', 'Limits', 'Records'], log, [8, 30, 40, 22, 30, 90, 40, 10])
 for row in ws.iter_rows(min_row=2):
     for c in row:
         if isinstance(c.value, str) and 'TO BE COMPLETED' in c.value: c.fill = TODO
 
-r1 = [[ '', 'First', charted[s[0]]['short_citation'], '', '', 'Include for full text', '', 'Include', '', charted[s[0]]['short_citation']] for s in S if s[1] == 'orig']
-r1.insert(0, ['TO BE COMPLETED', 'First', 'Insert here the 312 records exported from the four databases, with de-duplication status (108 duplicates), title-and-abstract decisions (137 exclusions) and full-text decisions with reasons (50 exclusions). The 17 included sources are listed below.', '', '', '', '', '', '', ''])
-ws = sheet('Round1_records', ['Record ID', 'Round', 'Record', 'De-duplication', 'Source database', 'Title/abstract decision', 'Title/abstract reason', 'Full-text decision', 'Full-text reason', 'Included as'], r1, [16, 8, 70, 18, 22, 20, 30, 14, 30, 45])
+r1 = [[ '', 'Primary', charted[s[0]]['short_citation'], '', '', 'Include for full text', '', 'Include', '', charted[s[0]]['short_citation']] for s in S if s[1] == 'orig']
+r1.insert(0, ['TO BE COMPLETED', 'Primary', 'Insert here the 312 records exported from the four databases, with de-duplication status (108 duplicates), title-and-abstract decisions (137 exclusions) and full-text decisions with reasons (50 exclusions). The 17 included sources are listed below.', '', '', '', '', '', '', ''])
+ws = sheet('Primary_search_records', ['Record ID', 'Search stage', 'Record', 'De-duplication', 'Source database', 'Title/abstract decision', 'Title/abstract reason', 'Full-text decision', 'Full-text reason', 'Included as'], r1, [16, 8, 70, 18, 22, 20, 30, 14, 30, 45])
 for c in ws[2]: c.fill = TODO
 
-ws = sheet('Round2_records', ['Record ID', 'Source', 'Title', 'Authors', 'Year', 'Venue', 'DOI', 'URL', 'De-duplication', 'Title/abstract decision', 'Title/abstract reason', 'Full-text decision', 'Full-text reason', 'Included as'],
+ws = sheet('Expansion_records', ['Record ID', 'Source', 'Title', 'Authors', 'Year', 'Venue', 'DOI', 'URL', 'De-duplication', 'Title/abstract decision', 'Title/abstract reason', 'Full-text decision', 'Full-text reason', 'Included as'],
            [[x['record_id'], x['source'], x['title'], x['authors'], x['year'], x['venue'], x['doi'], x['url'], x['dedup'], x['ta_decision'], x['ta_reason'], x['ft_decision'], x['ft_reason'], x['included_as']] for x in rows],
            [13, 18, 60, 30, 7, 30, 28, 30, 30, 18, 40, 14, 45, 40])
 
 form = [
  ['Source', 'Author(s), year of publication, publication venue', 'Free text', 'Copied from the source'],
- ['Search round', 'Round in which the source was retrieved', 'First / Second', ''],
+ ['Search stage', 'Stage in which the source was retrieved', 'Primary / Expansion', ''],
  ['Publication type', 'Type of publication', 'Journal article / Chapter in edited volume / Doctoral dissertation / Book review', 'Monographs, chapters of single-author monographs and master’s or undergraduate theses are ineligible'],
  ['Text and focus', 'Primary text(s) discussed, or the genre-level subject', 'Ragged Dick and the Alger myth / Hospital Sketches and Alcott / The House of Mirth / Sister Carrie / Sister Carrie and The House of Mirth (comparative) / Naturalism (genre-level) / Realism (genre-level)', 'A source discussing several texts within a genre-level argument is coded to the genre'],
  ['Theoretical framework', 'Critical or theoretical approach the author employs', 'Free text (e.g. economic-historical, feminist, genre-theoretical)', ''],
@@ -169,8 +169,8 @@ form = [
  ['Category: Realist framework', 'Genre-level account of realism not attached to a single mobility model (residual category)', '', ''],
 ]
 sheet('Charting_form', ['Field or category', 'Definition', 'Values', 'Coding rule'], form, [32, 70, 70, 60])
-sheet('Charted_data', ['Key', 'Round', 'Primary text or focus', 'Publication type', 'Mobility model', 'Treats narrative time', 'Theoretical framework', 'Principal themes (charted)', 'Source and venue'],
-      [[x['key'], x['round'], x['primary_text_or_focus'], x['publication_type'], x['mobility_model'], x['treats_narrative_time'], x['framework'], x['principal_themes'], x['short_citation']] for x in charted.values()],
+sheet('Charted_data', ['Key', 'Search stage', 'Primary text or focus', 'Publication type', 'Mobility model', 'Treats narrative time', 'Theoretical framework', 'Principal themes (charted)', 'Source and venue'],
+      [[x['key'], {'first': 'Primary', 'second': 'Expansion'}[x['round']], x['primary_text_or_focus'], x['publication_type'], x['mobility_model'], x['treats_narrative_time'], x['framework'], x['principal_themes'], x['short_citation']] for x in charted.values()],
       [18, 8, 30, 14, 40, 10, 30, 80, 50])
 # synthesis tables
 yr = lambda k: int(re.search(r'\d{4}', k).group())
@@ -180,7 +180,7 @@ for lab, f in [('Publication type', lambda s: {'article': 'Peer-reviewed journal
     c = collections.Counter((f(s), s[1]) for s in S)
     for v in sorted({k[0] for k in c}):
         t4.append([lab, v, c[(v, 'orig')], c[(v, 'supp')], c[(v, 'orig')] + c[(v, 'supp')]])
-sheet('Table4_data', ['Characteristic', 'Value', 'First round', 'Second round', 'Total'], t4, [30, 50, 12, 12, 10])
+sheet('Table4_data', ['Characteristic', 'Value', 'Primary databases', 'Expansion strategies', 'Total'], t4, [30, 50, 12, 12, 10])
 models = [MA, PR, GL, DC, RF]; X = collections.defaultdict(collections.Counter); G = collections.Counter(s[3] for s in S)
 for s in S:
     for m in s[5]: X[s[3]][m] += 1
