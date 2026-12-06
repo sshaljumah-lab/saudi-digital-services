@@ -14,6 +14,8 @@ can evidence the article's literature-review claims, and it is publishable on it
 
 PCC, eligibility, and the charting form are in [`protocol.yaml`](protocol.yaml). Database
 strategies and the pilot search are in [`search_strategies.md`](search_strategies.md).
+Concept definitions, screening rules, the charting codebook and a stage-by-stage guide are
+in [`knowledge_map.md`](knowledge_map.md).
 
 ## Status (2026-11-23)
 
