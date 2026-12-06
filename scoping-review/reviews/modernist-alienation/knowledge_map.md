@@ -113,7 +113,7 @@ charting field `definition_of_alienation` records the source's own wording; the 
 
 | `alienation_concept` | Core idea | Typical cue words in criticism | Anchor works (theory) |
 |---|---|---|---|
-| `economic-marxian` | Separation of workers from product, activity, others and "species-being"; reification of social relations into things | commodity, reification, labour, capital, class consciousness, mass culture | Marx 1844; Lukács 1923; Lukács 1957 on modernism |
+| `economic-marxian` | Separation of workers from product, activity, others and "species-being"; reification of social relations into things | commodity, reification, labour, capital, class consciousness, mass culture | Marx 1844; Lukács 1923; Lukács 1962 on modernism |
 | `social-class` | Exclusion from a class, community or social order (not necessarily Marxian) | outsider, community, gossip, status, respectability | Seeman 1959 (isolation, normlessness) |
 | `psychological` | Self-estrangement, splitting, loss of a coherent self | self, identity, fragmentation of the self, madness, neurosis | Seeman 1959 (self-estrangement); Jaeggi 2014 |
 | `existential` | Estrangement from meaning, God or a world that does not answer | absurd, nothingness, despair, authenticity, time | Sartre 1939 on Faulkner; Camus |
@@ -527,22 +527,27 @@ To regenerate these numbers after new imports, re-run the profiling on `data/rec
 
 ## 11. References
 
+Checked against OpenAlex on 2026-12-06; results and remaining checks are in
+[`reference_check.md`](reference_check.md).
+
 **Methodology**
 
 - Arksey H, O'Malley L. Scoping studies: towards a methodological framework. *Int J Soc Res
-  Methodol.* 2005;8(1):19–32.
+  Methodol.* 2005;8(1):19–32. doi:10.1080/1364557032000119616
 - Hsieh H-F, Shannon SE. Three approaches to qualitative content analysis. *Qual Health Res.*
-  2005;15(9):1277–1288.
+  2005;15(9):1277–1288. doi:10.1177/1049732305276687
 - Levac D, Colquhoun H, O'Brien KK. Scoping studies: advancing the methodology. *Implement
-  Sci.* 2010;5:69.
+  Sci.* 2010;5:69. doi:10.1186/1748-5908-5-69
 - McGowan J, Sampson M, Salzwedel DM, et al. PRESS Peer Review of Electronic Search
   Strategies: 2015 guideline statement. *J Clin Epidemiol.* 2016;75:40–46.
+  doi:10.1016/j.jclinepi.2016.01.021
 - Peters MDJ, Marnie C, Tricco AC, et al. Updated methodological guidance for the conduct of
-  scoping reviews. *JBI Evid Synth.* 2020;18(10):2119–2126.
+  scoping reviews. *JBI Evid Synth.* 2020;18(10):2119–2126. doi:10.11124/JBIES-20-00167
 - Pollock D, Peters MDJ, Khalil H, et al. Recommendations for the extraction, analysis, and
   presentation of results in scoping reviews. *JBI Evid Synth.* 2023;21(3):520–532.
+  doi:10.11124/JBIES-22-00123
 - Tricco AC, Lillie E, Zarin W, et al. PRISMA Extension for Scoping Reviews (PRISMA-ScR):
-  checklist and explanation. *Ann Intern Med.* 2018;169(7):467–473.
+  checklist and explanation. *Ann Intern Med.* 2018;169(7):467–473. doi:10.7326/M18-0850
 
 **Theory of alienation and modernity**
 
@@ -553,12 +558,14 @@ To regenerate these numbers after new imports, re-run the profiling on `data/rec
 - Freud S. The uncanny [Das Unheimliche]. 1919.
 - Garland-Thomson R. *Extraordinary Bodies: Figuring Physical Disability in American Culture
   and Literature.* New York: Columbia University Press; 1997.
-- Jaeggi R. *Alienation.* New York: Columbia University Press; 2014.
+- Jaeggi R. *Alienation.* Neuhouser F, Smith AE, trans. New York: Columbia University Press;
+  2014. doi:10.7312/jaeg15198
 - Lukács G. *History and Class Consciousness.* 1923.
 - Lukács G. The ideology of modernism. In: *The Meaning of Contemporary Realism.* London:
-  Merlin; 1963 (German original 1957).
+  Merlin; 1962.
 - Marx K. *Economic and Philosophic Manuscripts of 1844.*
 - Seeman M. On the meaning of alienation. *Am Sociol Rev.* 1959;24(6):783–791.
+  doi:10.2307/2088565
 - Shklovsky V. Art as technique (1917). In: Lemon LT, Reis MJ, eds. *Russian Formalist
   Criticism: Four Essays.* Lincoln: University of Nebraska Press; 1965.
 - Simmel G. The metropolis and mental life. 1903.
@@ -567,12 +574,12 @@ To regenerate these numbers after new imports, re-run the profiling on `data/rec
 **Criticism of the focal texts**
 
 - Baker HA Jr. *Modernism and the Harlem Renaissance.* Chicago: University of Chicago Press;
-  1987.
+  1987. doi:10.7208/chicago/9780226156293.001.0001
 - Bleikasten A. *The Most Splendid Failure: Faulkner's The Sound and the Fury.* Bloomington:
   Indiana University Press; 1976.
 - Carby HV. The politics of fiction, anthropology, and the folk: Zora Neale Hurston. In:
   Awkward M, ed. *New Essays on Their Eyes Were Watching God.* Cambridge: Cambridge
-  University Press; 1990.
+  University Press; 1990. doi:10.1017/CBO9780511570346
 - Davis TM. *Faulkner's "Negro": Art and the Southern Context.* Baton Rouge: Louisiana State
   University Press; 1983.
 - Eliot TS. Tradition and the individual talent. *The Egoist.* 1919.
@@ -587,10 +594,10 @@ To regenerate these numbers after new imports, re-run the profiling on `data/rec
   ed. *Black Literature and Literary Theory.* New York: Methuen; 1984.
 - Kenner H. *The Invisible Poet: T. S. Eliot.* New York: McDowell, Obolensky; 1959.
 - North M. *The Dialect of Modernism: Race, Language, and Twentieth-Century Literature.* New
-  York: Oxford University Press; 1994.
+  York: Oxford University Press; 1994. doi:10.1093/oso/9780195085167.001.0001
 - Rainey L. *Revisiting The Waste Land.* New Haven: Yale University Press; 2005.
 - Sartre J-P. À propos de *Le Bruit et la fureur*: la temporalité chez Faulkner. *La Nouvelle
-  Revue Française.* 1939.
+  Revue Française.* 1939. Reprinted in *Situations I.* Paris: Gallimard; 1947.
 - Walker A. In search of Zora Neale Hurston. *Ms.* March 1975.
 - Weinstein PM. *Faulkner's Subject: A Cosmos No One Owns.* Cambridge: Cambridge University
   Press; 1992.
