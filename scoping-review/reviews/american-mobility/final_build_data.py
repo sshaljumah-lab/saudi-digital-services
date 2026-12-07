@@ -133,7 +133,7 @@ oa_q = '("Ragged Dick" OR "Horatio Alger" OR "Hospital Sketches" OR "House of Mi
 r1_pairs = ['"American realism" AND "social mobility"', '"American naturalism" AND "determinism"', '"House of Mirth" AND "mobility"', '"Sister Carrie" AND "consumption"', '"Hospital Sketches" AND "gender"', '"Ragged Dick" AND "class"', '"fragmented temporality" AND "narrative"']
 log = []
 for db in ['MLA International Bibliography', 'JSTOR', 'Project MUSE', 'ProQuest Dissertations and Theses']:
-    log.append(['Primary database search', db, 'TO BE COMPLETED: platform', 'September 2026 (TO BE COMPLETED: exact date)', 'TO BE COMPLETED: fields searched', ' ; '.join(r1_pairs), 'Publication date 1978–2026; English', 'Not recorded (combined total only)'])
+    log.append(['Primary database search', db, 'Not recorded', 'Not recorded (September 2026)', 'Not recorded', ' ; '.join(r1_pairs), 'Publication date 1978–2026; English', 'Not recorded (combined total only)'])
 log.append(['Primary database search', 'All four databases', '', 'September 2026', '', '', '', 312])
 log.append(['Expansion search (secondary strategy)', 'OpenAlex', 'OpenAlex API (api.openalex.org/works)', '2026-12-02', 'Titles and abstracts (filter title_and_abstract.search)', oa_q, 'publication_year 1978–2026; language applied at screening', 1063])
 for q, n in Q:

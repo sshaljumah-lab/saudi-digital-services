@@ -75,10 +75,10 @@ rows1 = [['Genre and concept', '“American realism” AND “social mobility”
 table(['Query type', 'Search string (entered in each primary database)'], rows1, [1.8, 4.6])
 para('')
 table(['Source', 'Platform or interface', 'Date searched', 'Fields searched', 'Records retrieved'],
-      [[db, '[[to be completed]]', '[[September 2026 (exact date to be completed)]]', '[[to be completed]]', 'Not recorded'] for db in ['MLA International Bibliography', 'JSTOR', 'Project MUSE', 'ProQuest Dissertations and Theses']] +
+      [[db, 'Not recorded', 'Not recorded (September 2026)', 'Not recorded', 'Not recorded'] for db in ['MLA International Bibliography', 'JSTOR', 'Project MUSE', 'ProQuest Dissertations and Theses']] +
       [['Total, primary database search', '', 'September 2026', '', '312']], [1.9, 1.4, 1.3, 1.2, 0.8])
 para('')
-para('Record-level exports from the primary database search were not retained, and the number of records retrieved from each database was not recorded; the combined total (312) and the counts at each stage are reported in Fig. 1 and in Supplementary Data 1 (sheet Primary_search_flow). Full-text exclusion reasons for this stage were recorded collectively, without counts by reason.')
+para('Record-level exports from the primary database search were not retained, and the platform, exact date, fields searched, and number of records retrieved for each database were not recorded; the combined total (312) and the counts at each stage are reported in Fig. 1 and in Supplementary Data 1 (sheet Primary_search_flow). Full-text exclusion reasons for this stage were recorded collectively, without counts by reason.')
 para('Supplementary expansion search: secondary strategies (2 December 2026)', bold=True)
 para('OpenAlex (api.openalex.org/works). Field: titles and abstracts (filter title_and_abstract.search). Limit: publication_year 1978–2026. Language applied at screening. Records retrieved: 1,063.')
 para('(“Ragged Dick” OR “Horatio Alger” OR “Hospital Sketches” OR “House of Mirth” OR “Sister Carrie” OR “American naturalism” OR “American literary naturalism” OR “American realism” OR “American literary realism”) AND (mobility OR class OR status OR success OR ambition OR determinism OR consumption OR gender OR labor OR labour OR time OR temporality OR serial OR market)', italic=False, size=9.5)
@@ -112,7 +112,7 @@ upd = {
  '22': 'Acknowledgements (end of the manuscript; funding details withheld for double-anonymised review and given in the cover letter). Funding of included sources not charted (Methods: Data Items)',
 }
 pages = {'1': '1', '2': '1', '3': '1–4', '4': '3–4', '5': '5', '6': '5–6', '7': '7', '8': '7–8', '9': '9', '10': '9', '11': '9–10', '12': '10', '13': '11',
-         '14': '11–12', '15': '12–13', '16': '12', '17': '12', '18': '14–18', '19': '21', '20': '11, 22–23', '21': '23–24', '22': '32'}
+         '14': '12', '15': '12–13', '16': '13', '17': '13', '18': '14–18', '19': '21', '20': '11, 22–23', '21': '23–24', '22': '32'}
 # add a page column
 tbl = t1._tbl
 gc = tbl.tblGrid.findall(qn('w:gridCol'))

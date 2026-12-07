@@ -54,3 +54,17 @@ _a = "so some records may have been screened, and counted, in both stages."
 _b = ("so some records may have been screened, and counted, in both stages. Record-level exports from the primary database search were not retained, so its screening decisions cannot be audited record by record, "
       "its full-text exclusions are reported by reason without counts, and its yield from each database is unknown.")
 assert _a in T[122]; T[122] = T[122].replace(_a, _b)
+
+# ---- primary search: platform, exact date, fields and per-database yields not recorded
+_a = "Supplementary Note 1 gives the full search strategy for every source in both stages: the platform, the date of searching, the fields searched, the exact strings and questions entered, the limits applied, and the number of records retrieved."
+_b = ("Supplementary Note 1 gives the search strategy for every source in both stages: the exact strings and questions entered and the limits applied, together with, for the expansion search, the platform, the date of searching, the fields searched, and the number of records retrieved. "
+      "For the primary database search, the platform used for each database, the exact date, the fields searched, and the number of records retrieved from each database were not recorded; the month of searching and the combined total are reported.")
+assert _a in T[38]; T[38] = T[38].replace(_a, _b)
+_a = "Record-level exports from the primary database search were not retained, and the number of records retrieved from each database was not recorded."
+if _a in T[42]: T[42] = T[42].replace(_a, "Record-level exports from the primary database search were not retained, and the number of records retrieved from each database was not recorded.")
+_a = "its full-text exclusions are reported by reason without counts, and its yield from each database is unknown."
+_b = "its full-text exclusions are reported by reason without counts, and its yield from each database, the platforms used, the exact date, and the fields searched are unknown."
+assert _a in T[122]; T[122] = T[122].replace(_a, _b)
+_a = "Record-level exports from the primary database search, and the number of records retrieved from each of its four databases, were not retained and therefore cannot be shared."
+_b = "Record-level exports from the primary database search were not retained, and the platform, exact date, fields searched, and number of records retrieved for each of its four databases were not recorded; these cannot therefore be shared."
+assert _a in T[181]; T[181] = T[181].replace(_a, _b)
