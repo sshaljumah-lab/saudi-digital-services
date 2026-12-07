@@ -113,7 +113,7 @@ readme = [
  '',
  'Sheets',
  'Search_log: every search in both stages (primary database search; supplementary expansion search), with source, platform, date, fields, query, limits and number of records.',
- 'Primary_search_records: records from the primary database search (MLA International Bibliography, JSTOR, Project MUSE, ProQuest Dissertations and Theses) with screening decisions.',
+ 'Primary_search_flow: primary database search (MLA International Bibliography, JSTOR, Project MUSE, ProQuest Dissertations and Theses): stage counts with arithmetic checks, a flow diagram linked to the counts, the reasons for full-text exclusion, and the 17 included sources. Record-level exports from this stage were not retained.',
  'Expansion_records: all 1,514 records from the supplementary expansion search (secondary strategies: OpenAlex, SciSpace, citation searching) with de-duplication status, title-and-abstract decision and reason, full-text decision and reason, and the included source each record corresponds to.',
  'Charting_form: the data-charting form and codebook (also Supplementary Table S4).',
  'Charted_data: charted data for the 84 included sources (also Supplementary Table S2).',
@@ -123,6 +123,7 @@ readme = [
  'Abstracts are not reproduced because they are copyrighted by their publishers. Records are identified by bibliographic details and, where available, DOI or URL.',
  'Record IDs in Expansion_records are internal identifiers; “Duplicate of” gives the ID of the record retained.',
  'All screening decisions were made by a single reviewer, as reported in the article.',
+ 'Record-level exports from the primary database search were not retained; per-database yields were not recorded. That stage is documented by its stage counts, collective exclusion reasons, and included sources (sheet Primary_search_flow).',
 ]
 for line in readme: ws.append([line])
 ws['A1'].font = Font(bold=True, size=12); ws.column_dimensions['A'].width = 150
@@ -132,7 +133,7 @@ oa_q = '("Ragged Dick" OR "Horatio Alger" OR "Hospital Sketches" OR "House of Mi
 r1_pairs = ['"American realism" AND "social mobility"', '"American naturalism" AND "determinism"', '"House of Mirth" AND "mobility"', '"Sister Carrie" AND "consumption"', '"Hospital Sketches" AND "gender"', '"Ragged Dick" AND "class"', '"fragmented temporality" AND "narrative"']
 log = []
 for db in ['MLA International Bibliography', 'JSTOR', 'Project MUSE', 'ProQuest Dissertations and Theses']:
-    log.append(['Primary database search', db, 'TO BE COMPLETED: platform', 'September 2026 (TO BE COMPLETED: exact date)', 'TO BE COMPLETED: fields searched', ' ; '.join(r1_pairs), 'Publication date 1978–2026; English', 'TO BE COMPLETED'])
+    log.append(['Primary database search', db, 'TO BE COMPLETED: platform', 'September 2026 (TO BE COMPLETED: exact date)', 'TO BE COMPLETED: fields searched', ' ; '.join(r1_pairs), 'Publication date 1978–2026; English', 'Not recorded (combined total only)'])
 log.append(['Primary database search', 'All four databases', '', 'September 2026', '', '', '', 312])
 log.append(['Expansion search (secondary strategy)', 'OpenAlex', 'OpenAlex API (api.openalex.org/works)', '2026-12-02', 'Titles and abstracts (filter title_and_abstract.search)', oa_q, 'publication_year 1978–2026; language applied at screening', 1063])
 for q, n in Q:
@@ -144,10 +145,54 @@ for row in ws.iter_rows(min_row=2):
     for c in row:
         if isinstance(c.value, str) and 'TO BE COMPLETED' in c.value: c.fill = TODO
 
-r1 = [[ '', 'Primary', charted[s[0]]['short_citation'], '', '', 'Include for full text', '', 'Include', '', charted[s[0]]['short_citation']] for s in S if s[1] == 'orig']
-r1.insert(0, ['TO BE COMPLETED', 'Primary', 'Insert here the 312 records exported from the four databases, with de-duplication status (108 duplicates), title-and-abstract decisions (137 exclusions) and full-text decisions with reasons (50 exclusions). The 17 included sources are listed below.', '', '', '', '', '', '', ''])
-ws = sheet('Primary_search_records', ['Record ID', 'Search stage', 'Record', 'De-duplication', 'Source database', 'Title/abstract decision', 'Title/abstract reason', 'Full-text decision', 'Full-text reason', 'Included as'], r1, [16, 8, 70, 18, 22, 20, 30, 14, 30, 45])
-for c in ws[2]: c.fill = TODO
+# ---- primary database search: stage-level flow (record-level exports were not retained)
+from openpyxl.styles import Border, Side
+ws = wb.create_sheet('Primary_search_flow')
+thin = Side(style='thin', color='000000'); box = Border(left=thin, right=thin, top=thin, bottom=thin)
+ws['A1'] = 'Stage'; ws['B1'] = 'Count'
+for c in (ws['A1'], ws['B1']): c.font = H; c.fill = FILL
+flow = [('Records identified', 312), ('Duplicates removed', 108), ('Records screened', '=B2-B3'), ('Records excluded at title/abstract', 137),
+        ('Full texts assessed', '=B4-B5'), ('Full texts excluded', 50), ('Sources included', '=B6-B7')]
+for r, (a, b) in enumerate(flow, 2):
+    ws.cell(r, 1, a); ws.cell(r, 2, b)
+ws['A10'] = 'Arithmetic checks'; ws['A10'].font = H
+ws['A11'] = 'Records screened = 204'; ws['B11'] = '=IF(B4=204,"OK","CHECK")'
+ws['A12'] = 'Full texts assessed = 67'; ws['B12'] = '=IF(B6=67,"OK","CHECK")'
+ws['A13'] = 'Sources included = 17'; ws['B13'] = '=IF(B8=17,"OK","CHECK")'
+ws['A14'] = 'Included sources listed below (row 36 onward)'; ws['B14'] = '=IF(COUNTA(A36:A52)=B8,"OK","CHECK")'
+ws.column_dimensions['A'].width = 38; ws.column_dimensions['B'].width = 10
+# cell-based flow diagram (boxes linked to the counts)
+for col, w in zip('DEFGH', [30, 4, 30, 4, 30]): ws.column_dimensions[col].width = w
+ws['D22'] = 'Flow of sources: primary database search (September 2026)'; ws['D22'].font = Font(bold=True, size=12)
+def boxcell(ref, formula):
+    c = ws[ref]; c.value = formula; c.border = box; c.alignment = Alignment(wrap_text=True, horizontal='center', vertical='center')
+    ws.row_dimensions[c.row].height = 42
+boxcell('D24', '="Records identified from four databases"&CHAR(10)&"(n = "&TEXT(B2,"#,##0")&")"')
+ws['D25'] = '↓'; ws['E24'] = '→'
+boxcell('F24', '="Duplicates removed"&CHAR(10)&"(n = "&TEXT(B3,"#,##0")&")"')
+boxcell('D26', '="Records screened (title and abstract)"&CHAR(10)&"(n = "&TEXT(B4,"#,##0")&")"')
+ws['D27'] = '↓'; ws['E26'] = '→'
+boxcell('F26', '="Records excluded"&CHAR(10)&"(n = "&TEXT(B5,"#,##0")&")"')
+boxcell('D28', '="Full texts assessed for eligibility"&CHAR(10)&"(n = "&TEXT(B6,"#,##0")&")"')
+ws['D29'] = '↓'; ws['E28'] = '→'
+boxcell('F28', '="Full texts excluded (n = "&TEXT(B7,"#,##0")&"): non-American focus; no sustained engagement with the texts or genres; no attention to mobility, class, gender, or determinism"')
+ws.row_dimensions[28].height = 75
+boxcell('D30', '="Sources included"&CHAR(10)&"(n = "&TEXT(B8,"#,##0")&")"')
+for ref in ('D25', 'D27', 'D29', 'E24', 'E26', 'E28'):
+    ws[ref].alignment = Alignment(horizontal='center', vertical='center'); ws[ref].font = Font(size=14, bold=True)
+ws['D31'] = ('Note. Primary search across four databases (MLA International Bibliography, JSTOR, Project MUSE, ProQuest Dissertations and Theses). '
+             'Record-level exports were not retained, and per-database yields were not recorded; the combined total is reported. '
+             'Full-text exclusion reasons were recorded collectively, without counts by reason.')
+ws.merge_cells('D31:H33'); ws['D31'].alignment = Alignment(wrap_text=True, vertical='top')
+ws['A16'] = 'Reasons for full-text exclusion (recorded collectively, without counts by reason)'; ws['A16'].font = H
+for k, t in enumerate(['Primary focus on non-American literature', 'No sustained analytical engagement with the four texts or the genres',
+                       'No attention to social mobility, class, gender, or determinism'], 17):
+    ws.cell(k, 1, '• ' + t)
+ws['A35'] = 'Sources included from the primary database search (n = 17)'; ws['A35'].font = H
+for k, s_ in enumerate([s for s in S if s[1] == 'orig'], 36):
+    ws.cell(k, 1, charted[s_[0]]['short_citation']); ws.cell(k, 2, s_[3])
+ws.column_dimensions['B'].width = 10
+
 
 ws = sheet('Expansion_records', ['Record ID', 'Source', 'Title', 'Authors', 'Year', 'Venue', 'DOI', 'URL', 'De-duplication', 'Title/abstract decision', 'Title/abstract reason', 'Full-text decision', 'Full-text reason', 'Included as'],
            [[x['record_id'], x['source'], x['title'], x['authors'], x['year'], x['venue'], x['doi'], x['url'], x['dedup'], x['ta_decision'], x['ta_reason'], x['ft_decision'], x['ft_reason'], x['included_as']] for x in rows],

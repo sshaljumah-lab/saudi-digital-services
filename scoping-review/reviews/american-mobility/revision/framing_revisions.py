@@ -37,3 +37,20 @@ _SUBS = [
 for _k in list(T):
     for _a, _b in _SUBS:
         T[_k] = T[_k].replace(_a, _b)
+
+# ---- primary-search record-level exports were not retained (stated wherever the data package is described)
+_a = "The screening log in Supplementary Data 1 records, for every record, its de-duplication status, the title-and-abstract decision, the full-text decision, and the reason for each exclusion."
+_b = ("For the expansion search, the screening log in Supplementary Data 1 records, for every record, its de-duplication status, the title-and-abstract decision, the full-text decision, and the reason for each exclusion. "
+      "Record-level exports from the primary database search were not retained, and the number of records retrieved from each database was not recorded. For that stage, Supplementary Data 1 gives the combined total, the counts at each stage, the reasons for full-text exclusion, which were recorded collectively without counts by reason, and the 17 included sources.")
+assert _a in T[42]; T[42] = T[42].replace(_a, _b)
+_a = "Supplementary Data 1, an Excel workbook, contains the search log, the bibliographic records retrieved in each stage with their de-duplication status, the screening decisions and exclusion reasons at the title-and-abstract and full-text stages, the charted data, and the data underlying Tables 4 and 5."
+_b = ("Supplementary Data 1, an Excel workbook, contains the search log; for the expansion search, the bibliographic records retrieved with their de-duplication status and the screening decisions and exclusion reasons at the title-and-abstract and full-text stages; "
+      "for the primary database search, the stage counts with a linked flow diagram, the collective reasons for full-text exclusion, and the included sources; the charted data; and the data underlying Tables 4 and 5.")
+assert _a in T[181]; T[181] = T[181].replace(_a, _b)
+_a = "No other materials were generated or withheld."
+_b = "Record-level exports from the primary database search, and the number of records retrieved from each of its four databases, were not retained and therefore cannot be shared. No other materials were withheld."
+assert _a in T[181]; T[181] = T[181].replace(_a, _b)
+_a = "so some records may have been screened, and counted, in both stages."
+_b = ("so some records may have been screened, and counted, in both stages. Record-level exports from the primary database search were not retained, so its screening decisions cannot be audited record by record, "
+      "its full-text exclusions are reported by reason without counts, and its yield from each database is unknown.")
+assert _a in T[122]; T[122] = T[122].replace(_a, _b)

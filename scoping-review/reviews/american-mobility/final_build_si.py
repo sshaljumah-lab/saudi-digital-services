@@ -75,9 +75,10 @@ rows1 = [['Genre and concept', '“American realism” AND “social mobility”
 table(['Query type', 'Search string (entered in each primary database)'], rows1, [1.8, 4.6])
 para('')
 table(['Source', 'Platform or interface', 'Date searched', 'Fields searched', 'Records retrieved'],
-      [[db, '[[to be completed]]', '[[September 2026 (exact date to be completed)]]', '[[to be completed]]', '[[to be completed]]'] for db in ['MLA International Bibliography', 'JSTOR', 'Project MUSE', 'ProQuest Dissertations and Theses']] +
+      [[db, '[[to be completed]]', '[[September 2026 (exact date to be completed)]]', '[[to be completed]]', 'Not recorded'] for db in ['MLA International Bibliography', 'JSTOR', 'Project MUSE', 'ProQuest Dissertations and Theses']] +
       [['Total, primary database search', '', 'September 2026', '', '312']], [1.9, 1.4, 1.3, 1.2, 0.8])
 para('')
+para('Record-level exports from the primary database search were not retained, and the number of records retrieved from each database was not recorded; the combined total (312) and the counts at each stage are reported in Fig. 1 and in Supplementary Data 1 (sheet Primary_search_flow). Full-text exclusion reasons for this stage were recorded collectively, without counts by reason.')
 para('Supplementary expansion search: secondary strategies (2 December 2026)', bold=True)
 para('OpenAlex (api.openalex.org/works). Field: titles and abstracts (filter title_and_abstract.search). Limit: publication_year 1978–2026. Language applied at screening. Records retrieved: 1,063.')
 para('(“Ragged Dick” OR “Horatio Alger” OR “Hospital Sketches” OR “House of Mirth” OR “Sister Carrie” OR “American naturalism” OR “American literary naturalism” OR “American realism” OR “American literary realism”) AND (mobility OR class OR status OR success OR ambition OR determinism OR consumption OR gender OR labor OR labour OR time OR temporality OR serial OR market)', italic=False, size=9.5)
@@ -100,7 +101,7 @@ upd = {
  '5': 'Methods: Protocol and Registration (no protocol registered; primary database search and supplementary expansion search explained)',
  '7': 'Methods: Information Sources (four disciplinary databases as the primary search; OpenAlex, SciSpace, and citation searching as secondary expansion strategies); Supplementary Note 1',
  '8': 'Methods: Search; Table 3; Supplementary Note 1 (full strategies for all sources); Supplementary Data 1 (Search_log)',
- '9': 'Methods: Selection of Sources of Evidence; Supplementary Data 1 (Primary_search_records, Expansion_records)',
+ '9': 'Methods: Selection of Sources of Evidence; Supplementary Data 1 (Primary_search_flow, Expansion_records)',
  '10': 'Methods: Data Charting Process; Supplementary Table S4',
  '11': 'Methods: Data Items; Supplementary Table S4',
  '14': 'Results: Selection of Sources of Evidence; Figure 1; Supplementary Table S3; Supplementary Data 1',
@@ -208,6 +209,6 @@ X3 = [('Strand (2008)', 'Vocal (im)propriety and the management of sociopolitica
 ('An (2026)', 'The promise of a “happy home”: cruel optimism in Edith Wharton’s The House of Mirth', 'Article in Korean', 'Not in English'),
 ('Nackenoff (2010)', 'Keeping New England’s factories off limits: Horatio Alger’s erasure of the industrial landscape', 'Place and type of publication could not be verified', 'Publication type not verifiable')]
 table(['Record', 'Title', 'Detail', 'Reason'], [[a, ital(b), ital(c), r] for a, b, c, r in X3], [1.3, 3.8, 2.6, 2.0])
-para('Note. Reason categories match Fig. 1: ineligible publication type, 9; other works, media, or non-American focus, 5; reprint of an included study or duplicate record, 4; not in English, 2; publication type not verifiable, 1. Full-text exclusions in the primary search (n = 50) are recorded in Supplementary Data 1.', size=9)
+para('Note. Reason categories match Fig. 1: ineligible publication type, 9; other works, media, or non-American focus, 5; reprint of an included study or duplicate record, 4; not in English, 2; publication type not verifiable, 1. Full-text exclusions in the primary search (n = 50) were recorded collectively by reason, without record-level detail (Supplementary Data 1, sheet Primary_search_flow).', size=9)
 cp = d.core_properties; cp.author = ''; cp.last_modified_by = ''; cp.title = 'Supplementary Information'
 d.save('final/Supplementary_Information_HSSC.docx'); print('saved SI')
