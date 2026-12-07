@@ -81,9 +81,23 @@ reprints in OpenAlex confirm title, author, publisher and year.
 | Weinstein 1992 | Verified | W2005359577 | Reviews confirm Cambridge UP |
 | Wright 1937 | Verified | W2262108910 | OpenAlex lists the author wrongly as "Rick W. Wright"; title, year and citations confirm Richard Wright's review |
 
-## Still to do before citing
+## Follow-up checks (2026-12-07)
 
-1. Fix the year for Awkward (ed.) and Carby: 1990 or 1991.
-2. Add pages for Freud, Eliot 1923, Sartre and Walker from the printed sources.
-3. For Marx, Lukács 1923, Simmel and Freud, cite the English edition actually used.
-4. Confirm Kenner's publisher.
+The four open items were settled against publisher pages, library catalogues and
+bibliographies that cite the original printings. No printed copy was consulted directly.
+
+| Item | Decision | Evidence |
+|---|---|---|
+| Awkward (ed.) and Carby: 1990 or 1991 | **1990.** Carby's chapter is ch. 4, pp. 71–94 | Library catalogue record taken from Cambridge's bibliographic data (Mary Immaculate College, Alma 991001782826706551): Cambridge University Press, 1990, viii + 129 pp. Cambridge Core lists the chapter as pp. 71–94. Cambridge Core and OpenAlex give a release date of 25 January 1991, and the 1993 review in *Journal of American Studies* follows that; citation styles use the imprint year, so 1990 stands |
+| Freud, "The uncanny" | *Standard Edition* vol. 17 (Hogarth, 1955), pp. 217–256 | Strachey translation, cited with these pages in several independent sources |
+| Eliot, "*Ulysses*, order, and myth" | *The Dial* 75 (November 1923): 480–483 | Worthen, *Twentieth Century Literature* (1981), JSTOR 441137; ProQuest record of the *Dial* text |
+| Sartre on *The Sound and the Fury* | *NRF* 52, no. 309 (June 1939): 1057–1061, and 53, no. 310 (July 1939): 147–151 | Sartre bibliography, JSTOR 2929263; reprint in *Situations I* (Gallimard, 1947) confirmed by Howells, *Sartre's Theory of Literature*, and other French sources |
+| Walker, "In search of Zora Neale Hurston" | *Ms.*, March 1975, pp. 74–79, 85–89 | Crosland 1994 (JSTOR 44329541); Corse 1997 (*Theory and Society*); International Encyclopedia of the Social Sciences |
+| Marx, 1844 Manuscripts | Milligan translation, Moscow: Foreign Languages Publishing House, 1959 | The publisher's note to that edition says it is the first English translation (marxists.org reproduction) |
+| Lukács, *History and Class Consciousness* | Livingstone translation, Merlin Press / MIT Press, 1971; reification essay pp. 83–222 | Stanford Encyclopedia of Philosophy bibliography (Stahl) |
+| Simmel, "The metropolis and mental life" | In Wolff (ed. and trans.), *The Sociology of Georg Simmel*, Free Press, 1950, pp. 409–424 | Contents page of the Wolff volume; several citations with the same pages |
+| Kenner's publisher | **Confirmed:** New York: McDowell, Obolensky, 1959, 346 pp. | *New York Times* review (9 Aug. 1959); Kirkus Reviews; Internet Archive and Washington University catalogue records |
+
+**Editions for theory texts.** The Marx, Lukács, Simmel and Freud entries now cite the
+standard English editions. If the team works from other editions (e.g. Marx in *Early
+Writings*, Penguin 1975), change the entry and the page numbers to match the copy used.

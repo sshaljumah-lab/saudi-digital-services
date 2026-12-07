@@ -527,7 +527,8 @@ To regenerate these numbers after new imports, re-run the profiling on `data/rec
 
 ## 11. References
 
-Checked against OpenAlex on 2026-12-06; results and remaining checks are in
+Checked against OpenAlex on 2026-12-06 and against publisher and library records on
+2026-12-07; results are in
 [`reference_check.md`](reference_check.md).
 
 **Methodology**
@@ -555,20 +556,25 @@ Checked against OpenAlex on 2026-12-06; results and remaining checks are in
 - Berman M. *All That Is Solid Melts into Air: The Experience of Modernity.* New York: Simon
   & Schuster; 1982.
 - Du Bois WEB. *The Souls of Black Folk.* Chicago: A. C. McClurg; 1903.
-- Freud S. The uncanny [Das Unheimliche]. 1919.
+- Freud S. The "uncanny" (1919). In: Strachey J, ed. and trans. *The Standard Edition of the
+  Complete Psychological Works of Sigmund Freud.* Vol. 17. London: Hogarth Press; 1955:217–256.
 - Garland-Thomson R. *Extraordinary Bodies: Figuring Physical Disability in American Culture
   and Literature.* New York: Columbia University Press; 1997.
 - Jaeggi R. *Alienation.* Neuhouser F, Smith AE, trans. New York: Columbia University Press;
   2014. doi:10.7312/jaeg15198
-- Lukács G. *History and Class Consciousness.* 1923.
+- Lukács G. Reification and the consciousness of the proletariat (1923). In: *History and Class
+  Consciousness.* Livingstone R, trans. London: Merlin Press; Cambridge, MA: MIT Press;
+  1971:83–222.
 - Lukács G. The ideology of modernism. In: *The Meaning of Contemporary Realism.* London:
   Merlin; 1962.
-- Marx K. *Economic and Philosophic Manuscripts of 1844.*
+- Marx K. *Economic and Philosophic Manuscripts of 1844.* Milligan M, trans. Moscow: Foreign
+  Languages Publishing House; 1959. ("Estranged labour" is the key section.)
 - Seeman M. On the meaning of alienation. *Am Sociol Rev.* 1959;24(6):783–791.
   doi:10.2307/2088565
 - Shklovsky V. Art as technique (1917). In: Lemon LT, Reis MJ, eds. *Russian Formalist
   Criticism: Four Essays.* Lincoln: University of Nebraska Press; 1965.
-- Simmel G. The metropolis and mental life. 1903.
+- Simmel G. The metropolis and mental life (1903). In: Wolff KH, ed. and trans. *The Sociology
+  of Georg Simmel.* New York: Free Press; 1950:409–424.
 - Williams R. *The Politics of Modernism.* London: Verso; 1989.
 
 **Criticism of the focal texts**
@@ -579,11 +585,11 @@ Checked against OpenAlex on 2026-12-06; results and remaining checks are in
   Indiana University Press; 1976.
 - Carby HV. The politics of fiction, anthropology, and the folk: Zora Neale Hurston. In:
   Awkward M, ed. *New Essays on Their Eyes Were Watching God.* Cambridge: Cambridge
-  University Press; 1990. doi:10.1017/CBO9780511570346
+  University Press; 1990:71–94. doi:10.1017/CBO9780511570346
 - Davis TM. *Faulkner's "Negro": Art and the Southern Context.* Baton Rouge: Louisiana State
   University Press; 1983.
 - Eliot TS. Tradition and the individual talent. *The Egoist.* 1919.
-- Eliot TS. *Ulysses*, order, and myth. *The Dial.* 1923.
+- Eliot TS. *Ulysses*, order, and myth. *The Dial.* 1923;75 (November):480–483.
 - Ellmann M. *The Poetics of Impersonality: T. S. Eliot and Ezra Pound.* Brighton:
   Harvester; 1987.
 - Gates HL Jr. *The Signifying Monkey: A Theory of African-American Literary Criticism.* New
@@ -597,8 +603,9 @@ Checked against OpenAlex on 2026-12-06; results and remaining checks are in
   York: Oxford University Press; 1994. doi:10.1093/oso/9780195085167.001.0001
 - Rainey L. *Revisiting The Waste Land.* New Haven: Yale University Press; 2005.
 - Sartre J-P. À propos de *Le Bruit et la fureur*: la temporalité chez Faulkner. *La Nouvelle
-  Revue Française.* 1939. Reprinted in *Situations I.* Paris: Gallimard; 1947.
-- Walker A. In search of Zora Neale Hurston. *Ms.* March 1975.
+  Revue Française.* 1939;52(309):1057–1061 (June) and 53(310):147–151 (July). Reprinted in
+  *Situations I.* Paris: Gallimard; 1947.
+- Walker A. In search of Zora Neale Hurston. *Ms.* March 1975:74–79, 85–89.
 - Weinstein PM. *Faulkner's Subject: A Cosmos No One Owns.* Cambridge: Cambridge University
   Press; 1992.
 - Wright R. Between laughter and tears. *New Masses.* 5 October 1937.
