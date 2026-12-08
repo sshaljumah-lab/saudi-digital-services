@@ -40,7 +40,7 @@ Full search estimate: 1,500–3,000 records before deduplication.
 | 3. Deduplicate and check matches | `prisma-scr dedupe --report` | 14 |
 | 4. Pilot screening: both reviewers screen the same 50 records (`screening/ta_pilot_R1.csv`, `ta_pilot_R2.csv`, already exported), import, reconcile, discuss, refine criteria | `prisma-scr screen import screening/ta_pilot_R1.csv --stage ta --reviewer R1`, then `screen reconcile --stage ta` | 9 |
 | 5. Title/abstract screening (independent, dual) | `screen import` / `screen interactive`, then `screen reconcile --stage ta` | 9, 14 |
-| 6. Full-text screening with exclusion reasons | `--stage ft` | 9, 14 |
+| 6. Full-text screening with exclusion reasons. Record how each report was obtained, and both decisions, in `screening/ft_table2.csv` (Table 2); `exclusion_reason` uses the reasons in `protocol.yaml` | `--stage ft` | 9, 14 |
 | 7. Citation searching of included sources; import with `--kind other` | `prisma-scr import refs.ris --source "Citation searching" --kind other` | 7, 14 |
 | 8. Data charting (pilot the form on 5 sources, then chart; second reviewer verifies 20%) | `prisma-scr chart export` / `chart import` | 10, 11 |
 | 9. Report | `prisma-scr report` → `output/` | 1–22 |
