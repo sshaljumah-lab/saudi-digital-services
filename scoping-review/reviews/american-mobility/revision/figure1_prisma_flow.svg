@@ -29,20 +29,23 @@
   </g>
 
   <!-- ===== first round ===== -->
-  <rect class="box" x="70" y="90" width="230" height="80"/>
-  <text class="t" x="185" y="122" text-anchor="middle">Records identified</text>
-  <text class="t" x="185" y="142" text-anchor="middle">from databases</text>
-  <text class="t b" x="185" y="162" text-anchor="middle">(n = 312)</text>
+  <rect class="box" x="70" y="90" width="230" height="125"/>
+  <text class="t" x="185" y="112" text-anchor="middle">Records identified</text>
+  <text class="t b" x="185" y="132" text-anchor="middle">(n = 312)</text>
+  <text class="t" x="185" y="154" text-anchor="middle" font-size="13">MLA IB (n = 125)</text>
+  <text class="t" x="185" y="170" text-anchor="middle" font-size="13">JSTOR (n = 78)</text>
+  <text class="t" x="185" y="186" text-anchor="middle" font-size="13">Project MUSE (n = 62)</text>
+  <text class="t" x="185" y="202" text-anchor="middle" font-size="13">ProQuest D&amp;T (n = 47)</text>
 
   <rect class="box" x="310" y="200" width="180" height="62"/>
   <text class="t" x="400" y="226" text-anchor="middle">Duplicates removed</text>
   <text class="t b" x="400" y="248" text-anchor="middle">(n = 108)</text>
-  <path class="ln" d="M185,170 V230 H308"/>
+  <path class="ln" d="M185,215 V231 H308"/>
 
   <rect class="box" x="70" y="320" width="230" height="70"/>
   <text class="t" x="185" y="348" text-anchor="middle">Records screened (title</text>
   <text class="t" x="185" y="366" text-anchor="middle">and abstract) <tspan class="b">(n = 204)</tspan></text>
-  <path class="ln" d="M185,170 V318"/>
+  <path class="ln" d="M185,215 V318"/>
 
   <rect class="box" x="310" y="320" width="180" height="70"/>
   <text class="t" x="400" y="348" text-anchor="middle">Records excluded</text>

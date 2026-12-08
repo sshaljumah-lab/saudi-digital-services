@@ -68,3 +68,34 @@ assert _a in T[122]; T[122] = T[122].replace(_a, _b)
 _a = "Record-level exports from the primary database search, and the number of records retrieved from each of its four databases, were not retained and therefore cannot be shared."
 _b = "Record-level exports from the primary database search were not retained, and the platform, exact date, fields searched, and number of records retrieved for each of its four databases were not recorded; these cannot therefore be shared."
 assert _a in T[181]; T[181] = T[181].replace(_a, _b)
+
+# ---- per-database yields of the primary search, as recalled by the author (sum = 312)
+_R = [
+ (38, "For the primary database search, the platform used for each database, the exact date, the fields searched, and the number of records retrieved from each database were not recorded; the month of searching and the combined total are reported.",
+      "For the primary database search, the platform used for each database, the exact date, and the fields searched were not recorded; the month of searching, the number of records retrieved from each database, and the combined total are reported."),
+ (42, "Record-level exports from the primary database search were not retained, and the number of records retrieved from each database was not recorded. For that stage, Supplementary Data 1 gives the combined total,",
+      "Record-level exports from the primary database search were not retained. For that stage, Supplementary Data 1 gives the number of records retrieved from each database, which is reported from my recollection of the search because no export was kept, the combined total,"),
+ (70, "The primary database search returned 312 records.",
+      "The primary database search returned 312 records (MLA International Bibliography, 125; JSTOR, 78; Project MUSE, 62; ProQuest Dissertations and Theses, 47)."),
+ (122, "its full-text exclusions are reported by reason without counts, and its yield from each database, the platforms used, the exact date, and the fields searched are unknown.",
+      "its full-text exclusions are reported by reason without counts, and the platforms used, the exact date, and the fields searched are unknown. Its yield from each database is reported from my recollection of the search rather than from retained records, although the four yields sum to the combined total."),
+ (181, "Record-level exports from the primary database search were not retained, and the platform, exact date, fields searched, and number of records retrieved for each of its four databases were not recorded; these cannot therefore be shared.",
+      "Record-level exports from the primary database search were not retained, and the platform, exact date, and fields searched for each of its four databases were not recorded; these cannot therefore be shared. The number of records retrieved from each database is reported from recollection."),
+]
+for _k, _a, _b in _R:
+    assert _a in T[_k], (_k, _a[:60]); T[_k] = T[_k].replace(_a, _b)
+
+_a = "Primary database search (September 2026; MLA International Bibliography, JSTOR, Project MUSE, ProQuest Dissertations and Theses): records identified (n = 312),"
+_b = "Primary database search (September 2026; MLA International Bibliography, JSTOR, Project MUSE, ProQuest Dissertations and Theses): records identified (n = 312; per-database yields reported from the author’s recollection),"
+assert _a in T[179]; T[179] = T[179].replace(_a, _b)
+
+# ---- per-database yields: confirmed from the author's notes made at the time of searching
+_R2 = [
+ (42, "which is reported from my recollection of the search because no export was kept,", "which is taken from the notes I made at the time of searching because no export was kept,"),
+ (122, "Its yield from each database is reported from my recollection of the search rather than from retained records, although the four yields sum to the combined total.",
+       "Its yield from each database is taken from my notes of the search rather than from retained exports; the four yields sum to the combined total."),
+ (181, "The number of records retrieved from each database is reported from recollection.", "The number of records retrieved from each database is reported from the author’s notes made at the time of searching."),
+ (179, "per-database yields reported from the author’s recollection", "per-database yields from the author’s search notes"),
+]
+for _k, _a, _b in _R2:
+    assert _a in T[_k], (_k, _a[:60]); T[_k] = T[_k].replace(_a, _b)

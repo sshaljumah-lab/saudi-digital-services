@@ -123,7 +123,7 @@ readme = [
  'Abstracts are not reproduced because they are copyrighted by their publishers. Records are identified by bibliographic details and, where available, DOI or URL.',
  'Record IDs in Expansion_records are internal identifiers; “Duplicate of” gives the ID of the record retained.',
  'All screening decisions were made by a single reviewer, as reported in the article.',
- 'Record-level exports from the primary database search were not retained; per-database yields were not recorded. That stage is documented by its stage counts, collective exclusion reasons, and included sources (sheet Primary_search_flow).',
+ 'Record-level exports from the primary database search were not retained. That stage is documented by its per-database yields (from the author’s search notes), stage counts, collective exclusion reasons, and included sources (sheet Primary_search_flow).',
 ]
 for line in readme: ws.append([line])
 ws['A1'].font = Font(bold=True, size=12); ws.column_dimensions['A'].width = 150
@@ -132,8 +132,8 @@ Q = json.load(open('imports/scispace_2026-12-02.csv.queries.json'))
 oa_q = '("Ragged Dick" OR "Horatio Alger" OR "Hospital Sketches" OR "House of Mirth" OR "Sister Carrie" OR "American naturalism" OR "American literary naturalism" OR "American realism" OR "American literary realism") AND (mobility OR class OR status OR success OR ambition OR determinism OR consumption OR gender OR labor OR labour OR time OR temporality OR serial OR market)'
 r1_pairs = ['"American realism" AND "social mobility"', '"American naturalism" AND "determinism"', '"House of Mirth" AND "mobility"', '"Sister Carrie" AND "consumption"', '"Hospital Sketches" AND "gender"', '"Ragged Dick" AND "class"', '"fragmented temporality" AND "narrative"']
 log = []
-for db in ['MLA International Bibliography', 'JSTOR', 'Project MUSE', 'ProQuest Dissertations and Theses']:
-    log.append(['Primary database search', db, 'Not recorded', 'Not recorded (September 2026)', 'Not recorded', ' ; '.join(r1_pairs), 'Publication date 1978–2026; English', 'Not recorded (combined total only)'])
+for db, n_db in [('MLA International Bibliography', 125), ('JSTOR', 78), ('Project MUSE', 62), ('ProQuest Dissertations and Theses', 47)]:
+    log.append(['Primary database search', db, 'Not recorded', 'Not recorded (September 2026)', 'Not recorded', ' ; '.join(r1_pairs), 'Publication date 1978–2026; English', f'{n_db} (from the author’s search notes; export not retained)'])
 log.append(['Primary database search', 'All four databases', '', 'September 2026', '', '', '', 312])
 log.append(['Expansion search (secondary strategy)', 'OpenAlex', 'OpenAlex API (api.openalex.org/works)', '2026-12-02', 'Titles and abstracts (filter title_and_abstract.search)', oa_q, 'publication_year 1978–2026; language applied at screening', 1063])
 for q, n in Q:
@@ -155,6 +155,11 @@ flow = [('Records identified', 312), ('Duplicates removed', 108), ('Records scre
         ('Full texts assessed', '=B4-B5'), ('Full texts excluded', 50), ('Sources included', '=B6-B7')]
 for r, (a, b) in enumerate(flow, 2):
     ws.cell(r, 1, a); ws.cell(r, 2, b)
+ws['D2'] = 'Records identified, by database (from the author’s search notes; exports not retained)'; ws['D2'].font = H
+for k, (db, n_db) in enumerate([('MLA International Bibliography', 125), ('JSTOR', 78), ('Project MUSE', 62), ('ProQuest Dissertations and Theses', 47)], 3):
+    ws.cell(k, 4, db); ws.cell(k, 5, n_db)
+ws['D7'] = 'Sum of database yields'; ws['E7'] = '=SUM(E3:E6)'; ws['D7'].font = H
+ws['D8'] = 'Equals records identified'; ws['E8'] = '=IF(E7=B2,"OK","CHECK")'
 ws['A10'] = 'Arithmetic checks'; ws['A10'].font = H
 ws['A11'] = 'Records screened = 204'; ws['B11'] = '=IF(B4=204,"OK","CHECK")'
 ws['A12'] = 'Full texts assessed = 67'; ws['B12'] = '=IF(B6=67,"OK","CHECK")'
@@ -162,7 +167,7 @@ ws['A13'] = 'Sources included = 17'; ws['B13'] = '=IF(B8=17,"OK","CHECK")'
 ws['A14'] = 'Included sources listed below (row 36 onward)'; ws['B14'] = '=IF(COUNTA(A36:A52)=B8,"OK","CHECK")'
 ws.column_dimensions['A'].width = 38; ws.column_dimensions['B'].width = 10
 # cell-based flow diagram (boxes linked to the counts)
-for col, w in zip('DEFGH', [30, 4, 30, 4, 30]): ws.column_dimensions[col].width = w
+for col, w in zip('DEFGH', [30, 8, 30, 4, 30]): ws.column_dimensions[col].width = w
 ws['D22'] = 'Flow of sources: primary database search (September 2026)'; ws['D22'].font = Font(bold=True, size=12)
 def boxcell(ref, formula):
     c = ws[ref]; c.value = formula; c.border = box; c.alignment = Alignment(wrap_text=True, horizontal='center', vertical='center')
@@ -181,7 +186,7 @@ boxcell('D30', '="Sources included"&CHAR(10)&"(n = "&TEXT(B8,"#,##0")&")"')
 for ref in ('D25', 'D27', 'D29', 'E24', 'E26', 'E28'):
     ws[ref].alignment = Alignment(horizontal='center', vertical='center'); ws[ref].font = Font(size=14, bold=True)
 ws['D31'] = ('Note. Primary search across four databases (MLA International Bibliography, JSTOR, Project MUSE, ProQuest Dissertations and Theses). '
-             'Record-level exports were not retained, and per-database yields were not recorded; the combined total is reported. '
+             'Record-level exports were not retained; per-database yields (cells D3:E6) are taken from the author’s search notes and sum to the combined total. '
              'Full-text exclusion reasons were recorded collectively, without counts by reason.')
 ws.merge_cells('D31:H33'); ws['D31'].alignment = Alignment(wrap_text=True, vertical='top')
 ws['A16'] = 'Reasons for full-text exclusion (recorded collectively, without counts by reason)'; ws['A16'].font = H
