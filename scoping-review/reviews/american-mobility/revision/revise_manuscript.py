@@ -272,6 +272,21 @@ T102 = P(102).text.replace('Recent criticism outside the mapped evidence support
 assert 'Two mapped studies' in T102
 set_par(P(102), T102)
 
+# ------------------------------------------------------------------ disclosure of AI-tool use (new subsection after Validity of the Design)
+AI_HEAD = "Use of Artificial Intelligence Tools"
+AI_TEXT = ("Artificial intelligence tools were used in the revision of this review. SciSpace, a semantic search engine for scholarly literature, was one of the expansion-search sources (see Information Sources). "
+           "An AI assistant, Claude (Anthropic), was used to retrieve and de-duplicate records in the expansion search, to propose title-and-abstract screening decisions and draft charting entries for the records it retrieved, "
+           "to verify bibliographic details against Crossref and OpenAlex, and to assist with drafting and language editing of the revised text. "
+           "The author checked and finalised every screening decision, charting entry, and passage of text, and takes full responsibility for the content of the article.")
+_h = copy.deepcopy(blocks[66]); _p = copy.deepcopy(blocks[67])
+blocks[67].addnext(_h); _h.addnext(_p)
+_hp = docx.text.paragraph.Paragraph(_h, d); _pp = docx.text.paragraph.Paragraph(_p, d)
+for _el in (_hp, _pp):
+    for r in list(_el.runs): r._r.getparent().remove(r._r)
+set_par(_hp, AI_HEAD, red='all'); set_par(_pp, AI_TEXT, red='all')
+if TRACK:
+    mark_par(_hp, 'ins'); mark_par(_pp, 'ins')
+
 # ------------------------------------------------------------------ tables
 tables = d.tables
 # Table 1 (PCC): population wording

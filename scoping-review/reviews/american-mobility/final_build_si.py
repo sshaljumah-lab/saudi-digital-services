@@ -112,7 +112,7 @@ upd = {
  '22': 'Acknowledgements (end of the manuscript; funding details withheld for double-anonymised review and given in the cover letter). Funding of included sources not charted (Methods: Data Items)',
 }
 pages = {'1': '1', '2': '1', '3': '1–4', '4': '3–4', '5': '5', '6': '5–6', '7': '7', '8': '7–8', '9': '9', '10': '9', '11': '9–10', '12': '10', '13': '11',
-         '14': '12', '15': '12–13', '16': '13', '17': '13', '18': '14–18', '19': '21', '20': '11, 23', '21': '24', '22': '32'}
+         '14': '12', '15': '12–13', '16': '13', '17': '13', '18': '15–18', '19': '21', '20': '11, 23', '21': '24', '22': '32'}
 # add a page column
 tbl = t1._tbl
 gc = tbl.tblGrid.findall(qn('w:gridCol'))

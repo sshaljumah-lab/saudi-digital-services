@@ -99,9 +99,9 @@ loc_table([
  ['Flow of records through both stages, with reasons for exclusion; contribution of each expansion strategy', 'Results: Selection of Sources of Evidence; Fig. 1; Supplementary Table S3', '12'],
  ['Characteristics of the 84 sources by search stage', 'Results: Characteristics of Sources of Evidence; Table 4', '12–13'],
  ['Charted data for every included source', 'Supplementary Table S2', 'SI'],
- ['Evidence map re-computed', 'Results: Evidence Map; Table 5', '14–15'],
- ['Four categories re-reported with the new sources', 'Results: Four Models of Mobility in the Scholarship', '15–17'],
- ['Narrative time: six sources, none on _Hospital Sketches_ or _The House of Mirth_', 'Results: Narrative Time in the Scholarship', '17'],
+ ['Evidence map re-computed', 'Results: Evidence Map; Table 5', '15'],
+ ['Four categories re-reported with the new sources', 'Results: Four Models of Mobility in the Scholarship', '16–17'],
+ ['Narrative time: six sources, none on _Hospital Sketches_ or _The House of Mirth_', 'Results: Narrative Time in the Scholarship', '18'],
  ['Close readings cite the newly included studies as mapped evidence', 'Results: Close Readings', '18–20'],
  ['Findings by RQ re-stated; artefacts of the primary search acknowledged', 'Discussion: Summary of Evidence', '21'],
 ])
@@ -115,11 +115,11 @@ loc_table([
  ['“Fragmented temporal analysis links narrative form to the ideology of social ascent” → “These readings suggest that fragmented temporal analysis can connect narrative form to the ideology of social ascent; the contrast … is offered as a hypothesis to be tested on a wider corpus”', 'Abstract', '1'],
  ['“Fragmented temporality is an ideological instrument …” → “I argue that fragmented temporality can work as an ideological instrument … the close readings test this claim on four texts”', 'Introduction: Rationale (Narrative temporality)', '2'],
  ['“the scholarship supports four models of mobility” → “every included source could be coded to at least one of the four predefined categories”', 'Discussion: Summary of Evidence', '21'],
- ['Analogy with social-science research on mobility marked as an analogy only: “The analogy offers no evidence for the readings …”', 'Discussion: Summary of Evidence', '21'],
- ['“identifies temporal form as an under-used analytic category” → “suggests that temporal form is under-used as an analytic category in this body of work”', 'Discussion: Summary of Evidence', '21'],
+ ['Analogy with social-science research on mobility marked as an analogy only: “The analogy offers no evidence for the readings …”', 'Discussion: Summary of Evidence', '22'],
+ ['“identifies temporal form as an under-used analytic category” → “suggests that temporal form is under-used as an analytic category in this body of work”', 'Discussion: Summary of Evidence', '22'],
  ['“the four texts put time to different ideological uses” → “appear to put time to different ideological uses”; “fragmentation carries ideological weight” → “seems to carry ideological weight”', 'Discussion: Comparative Analysis', '22'],
  ['“Temporality mediates ideology” → “In these readings, temporality appears to mediate ideology”; claim about “who gets to succeed in America” qualified, with the statement that the pattern has still to be tested beyond the four texts', 'Discussion: Comparative Analysis', '22'],
- ['“The debate about determinism can therefore be conducted …” → “could therefore also be conducted …, alongside philosophical outlook”', 'Discussion: Comparative Analysis', '22'],
+ ['“The debate about determinism can therefore be conducted …” → “could therefore also be conducted …, alongside philosophical outlook”', 'Discussion: Comparative Analysis', '23'],
  ['“The close readings suggest that temporal structure helps drive …” → “The exploratory close readings suggest that temporal structure contributes to …”; “exposes the structural constraints” → “appears to expose”', 'Conclusions', '24'],
 ])
 P('The Conclusions keep the earlier statement that the contrast between the mid-century narratives and the turn-of-the-century novels is “best treated as a hypothesis to test against a wider corpus” and “not yet a conclusion about the two genres”. The first of the suggested next steps has been replaced, because the fuller search it called for has now been carried out.')
@@ -168,6 +168,7 @@ P('**Response.** This response letter, the clean and tracked manuscripts, the Su
 
 # ------------------------------------------------------------------ additional
 H('Additional changes')
+P('**Disclosure of AI-tool use.** In line with Springer Nature’s policy on large language models, a new Methods subsection, Use of Artificial Intelligence Tools (p. 11), documents how AI tools were used in the revision: SciSpace as an expansion-search source, and an AI assistant, Claude (Anthropic), for record retrieval and de-duplication, proposed screening decisions and charting entries, bibliographic verification, and drafting and language editing. Every screening decision, charting entry, and passage of text was checked and finalised by the author, who takes full responsibility for the content.')
 P('**Verification of references.** Every entry in the reference list was checked against an authoritative record: Crossref or OpenAlex for items with a DOI; JSTOR, Project MUSE, publisher pages, or university repositories for the rest. Every in-text citation was matched to the reference list. The following corrections were made:')
 for b in [
  'Palmer: year corrected from 2016 to 2017 (_American Literary Realism_ 49(2), issued 2017), in the text and the reference list;',
