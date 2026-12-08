@@ -133,8 +133,8 @@ oa_q = '("Ragged Dick" OR "Horatio Alger" OR "Hospital Sketches" OR "House of Mi
 r1_pairs = ['"American realism" AND "social mobility"', '"American naturalism" AND "determinism"', '"House of Mirth" AND "mobility"', '"Sister Carrie" AND "consumption"', '"Hospital Sketches" AND "gender"', '"Ragged Dick" AND "class"', '"fragmented temporality" AND "narrative"']
 log = []
 for db, n_db in [('MLA International Bibliography', 125), ('JSTOR', 78), ('Project MUSE', 62), ('ProQuest Dissertations and Theses', 47)]:
-    log.append(['Primary database search', db, 'Not recorded', 'Not recorded (September 2026)', 'Not recorded', ' ; '.join(r1_pairs), 'Publication date 1978–2026; English', f'{n_db} (from the author’s search notes; export not retained)'])
-log.append(['Primary database search', 'All four databases', '', 'September 2026', '', '', '', 312])
+    log.append(['Primary database search', db, {'MLA International Bibliography': 'EBSCOhost', 'JSTOR': 'jstor.org', 'Project MUSE': 'muse.jhu.edu', 'ProQuest Dissertations and Theses': 'ProQuest'}[db], '2026-09-02', 'Not recorded', ' ; '.join(r1_pairs), 'Publication date 1978–2026; English', f'{n_db} (from the author’s search notes; export not retained)'])
+log.append(['Primary database search', 'All four databases', '', '2026-09-02', '', '', '', 312])
 log.append(['Expansion search (secondary strategy)', 'OpenAlex', 'OpenAlex API (api.openalex.org/works)', '2026-12-02', 'Titles and abstracts (filter title_and_abstract.search)', oa_q, 'publication_year 1978–2026; language applied at screening', 1063])
 for q, n in Q:
     log.append(['Expansion search (secondary strategy)', 'SciSpace', 'SciSpace semantic search (scispace.com)', '2026-12-02', 'Full record (semantic relevance ranking)', q + ' year:1978-2026 limit:50', 'Publication year 1978–2026; 50 highest-ranked results; language applied at screening', n])
@@ -168,7 +168,7 @@ ws['A14'] = 'Included sources listed below (row 36 onward)'; ws['B14'] = '=IF(CO
 ws.column_dimensions['A'].width = 38; ws.column_dimensions['B'].width = 10
 # cell-based flow diagram (boxes linked to the counts)
 for col, w in zip('DEFGH', [30, 8, 30, 4, 30]): ws.column_dimensions[col].width = w
-ws['D22'] = 'Flow of sources: primary database search (September 2026)'; ws['D22'].font = Font(bold=True, size=12)
+ws['D22'] = 'Flow of sources: primary database search (2 September 2026)'; ws['D22'].font = Font(bold=True, size=12)
 def boxcell(ref, formula):
     c = ws[ref]; c.value = formula; c.border = box; c.alignment = Alignment(wrap_text=True, horizontal='center', vertical='center')
     ws.row_dimensions[c.row].height = 42

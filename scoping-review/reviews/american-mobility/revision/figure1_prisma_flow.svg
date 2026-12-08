@@ -14,10 +14,10 @@
 
   <!-- column headers -->
   <rect class="head" x="70" y="20" width="420" height="44"/>
-  <text class="t b" x="280" y="40" text-anchor="middle">Primary database search (September 2026)</text>
+  <text class="t b" x="280" y="40" text-anchor="middle">Primary database search (2 September 2026)</text>
   <text class="t" x="280" y="57" text-anchor="middle" font-size="13">MLA IB, JSTOR, Project MUSE, ProQuest D&amp;T</text>
   <rect class="head" x="530" y="20" width="440" height="44"/>
-  <text class="t b" x="750" y="40" text-anchor="middle">Supplementary expansion search (December 2026)</text>
+  <text class="t b" x="750" y="40" text-anchor="middle">Supplementary expansion search (2 December 2026)</text>
   <text class="t" x="750" y="57" text-anchor="middle" font-size="13">Secondary strategies: OpenAlex, SciSpace, citation searching</text>
 
   <!-- stage labels -->

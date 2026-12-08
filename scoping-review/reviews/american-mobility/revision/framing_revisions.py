@@ -99,3 +99,19 @@ _R2 = [
 ]
 for _k, _a, _b in _R2:
     assert _a in T[_k], (_k, _a[:60]); T[_k] = T[_k].replace(_a, _b)
+
+# ---- primary search platforms and date confirmed (EBSCOhost, jstor.org, muse.jhu.edu, ProQuest; 2 September 2026); fields not recorded
+_R3 = [
+ (2, "the MLA International Bibliography, JSTOR, Project MUSE, and ProQuest Dissertations and Theses (September 2026).",
+     "the MLA International Bibliography, JSTOR, Project MUSE, and ProQuest Dissertations and Theses (2 September 2026)."),
+ (36, "Each was searched across its full available coverage within the date limits stated above, and the final search was executed in September 2026.",
+      "Each was searched across its full available coverage within the date limits stated above, on 2 September 2026: the MLA International Bibliography through EBSCOhost, JSTOR and Project MUSE on their own platforms, and ProQuest Dissertations and Theses through ProQuest."),
+ (38, "For the primary database search, the platform used for each database, the exact date, and the fields searched were not recorded; the month of searching, the number of records retrieved from each database, and the combined total are reported.",
+      "For the primary database search, it gives the platform used for each database, the date of searching, the number of records retrieved from each database, and the combined total; the fields searched were not recorded."),
+ (122, "and the platforms used, the exact date, and the fields searched are unknown.", "and the fields searched in each database were not recorded."),
+ (181, "and the platform, exact date, and fields searched for each of its four databases were not recorded; these cannot therefore be shared.",
+       "and the fields searched in each of its four databases were not recorded; these cannot therefore be shared."),
+ (179, "Primary database search (September 2026;", "Primary database search (2 September 2026;"),
+]
+for _k, _a, _b in _R3:
+    assert _a in T[_k], (_k, _a[:60]); T[_k] = T[_k].replace(_a, _b)
