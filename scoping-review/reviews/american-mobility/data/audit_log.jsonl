@@ -1,0 +1,4 @@
+{"time": "2026-12-02T01:29:17+00:00", "action": "search", "source": "OpenAlex", "n": 1063, "added": 1063}
+{"time": "2026-12-02T01:29:41+00:00", "action": "import", "file": "reviews/american-mobility/imports/scispace_2026-12-02.csv", "source": "SciSpace", "n": 436, "added": 436}
+{"time": "2026-12-02T01:29:42+00:00", "action": "import", "file": "reviews/american-mobility/imports/other_sources.csv", "source": "Citation searching (studies cited in manuscript outside mapped evidence)", "n": 15, "added": 15}
+{"time": "2026-12-02T01:29:42+00:00", "action": "dedupe", "removed": 163, "threshold": 0.93}

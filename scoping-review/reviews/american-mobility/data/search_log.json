@@ -1,0 +1,36 @@
+[
+ {
+  "source": "OpenAlex",
+  "origin": "database",
+  "date": "2026-12-02",
+  "query": "(\"Ragged Dick\" OR \"Horatio Alger\" OR \"Hospital Sketches\" OR \"House of Mirth\" OR \"Sister Carrie\" OR \"American naturalism\" OR \"American literary naturalism\" OR \"American realism\" OR \"American literary realism\") AND (mobility OR class OR status OR success OR ambition OR determinism OR consumption OR gender OR labor OR labour OR time OR temporality OR serial OR market)",
+  "limits": {
+   "years": [
+    1978,
+    2026
+   ],
+   "field": "title_and_abstract"
+  },
+  "max_results": 3000,
+  "n": 1063,
+  "added": 1063
+ },
+ {
+  "source": "SciSpace",
+  "origin": "database",
+  "date": "2026-12-02",
+  "query": "12 natural-language queries, top 50 each, year:1978-2026 (see imports/scispace_2026-12-02.csv.queries.json)",
+  "file": "scispace_2026-12-02.csv",
+  "n": 436,
+  "added": 436
+ },
+ {
+  "source": "Citation searching (studies cited in manuscript outside mapped evidence)",
+  "origin": "other",
+  "date": "2026-12-02",
+  "query": "",
+  "file": "other_sources.csv",
+  "n": 15,
+  "added": 15
+ }
+]
